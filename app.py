@@ -4,86 +4,127 @@ import streamlit.components.v1 as components
 
 st.set_page_config(page_title="GreenSpot: Cozy Diorama Studio", page_icon="🌿", layout="wide")
 
-# --- DETAILED ILLUSTRATED SVG BACKDROPS ---
 BACKDROP_SVGS = {
     "New England Autumn Woods": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="autSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f39c12"/><stop offset="100%" stop-color="#fad390"/>
+                    <stop offset="0%" stop-color="#e67e22"/><stop offset="100%" stop-color="#f9e79f"/>
                 </linearGradient>
             </defs>
-            <rect width="800" height="230" fill="url(#autSky)"/>
-            <circle cx="640" cy="75" r="38" fill="#fff3cd" opacity="0.8"/>
-            <path d="M0,210 Q150,150 320,195 T640,175 T800,195 L800,240 L0,240 Z" fill="#d35400" opacity="0.6"/>
-            <path d="M0,220 Q200,170 420,210 T800,185 L800,250 L0,250 Z" fill="#e67e22" opacity="0.8"/>
+            <rect width="800" height="235" fill="url(#autSky)"/>
+            <circle cx="650" cy="70" r="36" fill="#fff9db" opacity="0.85"/>
+            <g opacity="0.85">
+                <circle cx="40" cy="185" r="45" fill="#c0392b"/><circle cx="105" cy="175" r="52" fill="#d35400"/>
+                <circle cx="175" cy="190" r="42" fill="#e67e22"/><circle cx="250" cy="170" r="55" fill="#b03a2e"/>
+                <circle cx="330" cy="188" r="44" fill="#d68910"/><circle cx="485" cy="185" r="48" fill="#c0392b"/>
+                <circle cx="560" cy="172" r="56" fill="#d35400"/><circle cx="645" cy="188" r="46" fill="#e67e22"/>
+                <circle cx="725" cy="175" r="54" fill="#a04000"/><circle cx="785" cy="190" r="42" fill="#d68910"/>
+            </g>
+            <g fill="#fdfefe" opacity="0.9">
+                <rect x="65" y="185" width="7" height="45"/><rect x="145" y="180" width="8" height="50"/>
+                <rect x="530" y="182" width="7" height="48"/><rect x="705" y="178" width="8" height="52"/>
+            </g>
             <rect y="225" width="800" height="255" fill="#5d8a3c"/>
-            <path d="M0,245 Q280,215 540,250 T800,235 L800,480 L0,480 Z" fill="#4a752c"/>
-            <path d="M350,480 Q380,360 395,245 L415,245 Q435,360 475,480 Z" fill="#b89f7d" opacity="0.75"/>
-            <ellipse cx="410" cy="420" rx="22" ry="9" fill="#957d5b" opacity="0.7"/>
-            <ellipse cx="395" cy="365" rx="18" ry="7" fill="#957d5b" opacity="0.7"/>
-            <ellipse cx="408" cy="315" rx="14" ry="5" fill="#957d5b" opacity="0.7"/>
+            <path d="M0,250 Q280,220 540,255 T800,240 L800,480 L0,480 Z" fill="#4a752c"/>
+            <g stroke="#6e472b" stroke-width="5" opacity="0.85">
+                <line x1="30" y1="210" x2="30" y2="245"/><line x1="120" y1="210" x2="120" y2="245"/><line x1="210" y1="210" x2="210" y2="245"/>
+                <line x1="20" y1="220" x2="220" y2="220"/><line x1="20" y1="234" x2="220" y2="234"/>
+            </g>
+            <path d="M350,480 Q380,360 395,235 L420,235 Q440,360 480,480 Z" fill="#b89f7d" opacity="0.8"/>
+            <ellipse cx="412" cy="430" rx="22" ry="9" fill="#8d7352"/><ellipse cx="398" cy="375" rx="18" ry="7" fill="#8d7352"/>
+            <ellipse cx="410" cy="320" rx="15" ry="6" fill="#8d7352"/><ellipse cx="406" cy="270" rx="12" ry="5" fill="#8d7352"/>
+            <circle cx="140" cy="290" r="4" fill="#e67e22"/><circle cx="155" cy="305" r="3" fill="#c0392b"/>
+            <circle cx="620" cy="310" r="4" fill="#f1c40f"/><circle cx="645" cy="295" r="3.5" fill="#d35400"/>
         </svg>""",
     "Sunny Meadow": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#48dbfb"/><stop offset="100%" stop-color="#c8f7ff"/>
+                    <stop offset="0%" stop-color="#38ada9"/><stop offset="100%" stop-color="#c8f7ff"/>
                 </linearGradient>
             </defs>
-            <rect width="800" height="230" fill="url(#sunSky)"/>
-            <g fill="#ffffff" opacity="0.85">
-                <circle cx="140" cy="70" r="24"/><circle cx="165" cy="65" r="30"/><circle cx="195" cy="72" r="22"/>
-                <circle cx="560" cy="55" r="20"/><circle cx="585" cy="50" r="26"/><circle cx="610" cy="58" r="18"/>
+            <rect width="800" height="235" fill="url(#sunSky)"/>
+            <circle cx="110" cy="65" r="32" fill="#ffeaa7"/>
+            <g fill="#ffffff" opacity="0.9">
+                <circle cx="240" cy="65" r="22"/><circle cx="265" cy="60" r="28"/><circle cx="292" cy="67" r="20"/>
+                <circle cx="570" cy="55" r="20"/><circle cx="595" cy="50" r="26"/><circle cx="620" cy="58" r="18"/>
             </g>
-            <path d="M0,215 Q180,145 380,205 T800,175 L800,245 L0,245 Z" fill="#7bed9f"/>
+            <path d="M0,215 Q180,140 390,205 T800,170 L800,245 L0,245 Z" fill="#7bed9f"/>
+            <rect x="210" y="168" width="38" height="26" fill="#f5f6fa"/>
+            <polygon points="204,168 229,148 254,168" fill="#e55039"/>
+            <rect x="225" y="180" width="8" height="14" fill="#6e472b"/>
             <rect y="225" width="800" height="255" fill="#2ed573"/>
             <path d="M0,260 Q250,220 520,265 T800,240 L800,480 L0,480 Z" fill="#26af61"/>
-            <ellipse cx="620" cy="370" rx="95" ry="38" fill="#54a0ff" stroke="#8395a7" stroke-width="5"/>
-            <ellipse cx="605" cy="362" rx="45" ry="14" fill="#82ccdd" opacity="0.6"/>
+            <ellipse cx="625" cy="365" rx="95" ry="38" fill="#48dbfb" stroke="#8395a7" stroke-width="5"/>
+            <ellipse cx="600" cy="360" rx="14" ry="6" fill="#2ecc71"/><ellipse cx="655" cy="372" rx="12" ry="5" fill="#2ecc71"/>
+            <g>
+                <circle cx="130" cy="330" r="4" fill="#ff9ff3"/><circle cx="145" cy="342" r="4" fill="#feca57"/><circle cx="120" cy="348" r="3.5" fill="#ffffff"/>
+                <circle cx="340" cy="390" r="4" fill="#ff6b6b"/><circle cx="358" cy="382" r="4" fill="#feca57"/><circle cx="350" cy="402" r="3.5" fill="#ffffff"/>
+            </g>
         </svg>""",
     "Twilight Firefly Glade": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="twiSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0c2461"/><stop offset="100%" stop-color="#4a69bd"/>
+                    <stop offset="0%" stop-color="#0a1931"/><stop offset="100%" stop-color="#3b5998"/>
                 </linearGradient>
             </defs>
-            <rect width="800" height="230" fill="url(#twiSky)"/>
+            <rect width="800" height="235" fill="url(#twiSky)"/>
             <circle cx="660" cy="65" r="28" fill="#f6e58d" opacity="0.9"/>
-            <circle cx="120" cy="45" r="2" fill="#fff"/><circle cx="260" cy="80" r="2" fill="#fff"/><circle cx="430" cy="35" r="2.5" fill="#fff"/>
-            <path d="M0,215 L60,155 L110,210 L170,140 L230,210 L310,150 L380,215 L460,145 L540,215 L630,150 L710,210 L770,155 L800,215 L800,245 L0,245 Z" fill="#1e3799"/>
-            <rect y="225" width="800" height="255" fill="#1e272e"/>
-            <path d="M0,255 Q300,225 580,260 T800,245 L800,480 L0,480 Z" fill="#2f3640"/>
+            <g fill="#ffffff" opacity="0.8">
+                <circle cx="110" cy="45" r="2"/><circle cx="240" cy="75" r="1.5"/><circle cx="360" cy="35" r="2.5"/>
+                <circle cx="490" cy="60" r="2"/><circle cx="570" cy="30" r="1.5"/><circle cx="745" cy="50" r="2"/>
+            </g>
+            <path d="M0,225 L45,140 L90,225 L135,125 L185,225 L230,145 L275,225 L520,225 L570,130 L620,225 L670,145 L720,225 L765,135 L800,225 Z" fill="#162447"/>
+            <rect y="225" width="800" height="255" fill="#1b262c"/>
+            <path d="M0,255 Q300,225 580,260 T800,245 L800,480 L0,480 Z" fill="#25343d"/>
+            <g fill="#f9ca24" opacity="0.75">
+                <circle cx="180" cy="280" r="4"/><circle cx="310" cy="250" r="3"/><circle cx="460" cy="295" r="4.5"/>
+                <circle cx="590" cy="265" r="3.5"/><circle cx="690" cy="320" r="4"/><circle cx="240" cy="360" r="3"/>
+            </g>
         </svg>""",
     "Castle Stone Cloister": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-            <rect width="800" height="230" fill="#a4b0be"/>
-            <rect x="40" y="95" width="720" height="135" fill="#747d8c"/>
-            <path d="M40,95 L40,70 L75,70 L75,95 L115,95 L115,70 L150,70 L150,95 L190,95 L190,70 L225,70 L225,95 L575,95 L575,70 L610,70 L610,95 L650,95 L650,70 L685,70 L685,95 L725,95 L725,70 L760,70 L760,95 Z" fill="#57606f"/>
-            <rect x="335" y="125" width="130" height="105" rx="65" fill="#2f3542"/>
+            <rect width="800" height="235" fill="#82ccdd"/>
+            <rect x="30" y="90" width="740" height="145" fill="#7f8fa6"/>
+            <path d="M30,90 L30,65 L65,65 L65,90 L105,90 L105,65 L140,65 L140,90 L180,90 L180,65 L215,65 L215,90 L585,90 L585,65 L620,65 L620,90 L660,90 L660,65 L695,65 L695,90 L735,90 L735,65 L770,65 L770,90 Z" fill="#57606f"/>
+            <rect x="120" y="125" width="44" height="75" rx="22" fill="#2f3542" stroke="#dcdde1" stroke-width="4"/>
+            <rect x="635" y="125" width="44" height="75" rx="22" fill="#2f3542" stroke="#dcdde1" stroke-width="4"/>
+            <rect x="335" y="115" width="130" height="120" rx="65" fill="#2f3542" stroke="#57606f" stroke-width="6"/>
+            <circle cx="295" cy="145" r="7" fill="#ff9f1a"/><circle cx="505" cy="145" r="7" fill="#ff9f1a"/>
             <rect y="225" width="800" height="255" fill="#4a6b48"/>
-            <path d="M335,480 L360,230 L440,230 L465,480 Z" fill="#95a5a6"/>
-            <path d="M0,330 L800,330 L800,365 L0,365 Z" fill="#7f8fa6" opacity="0.65"/>
+            <path d="M335,480 L360,235 L440,235 L465,480 Z" fill="#a4b0be"/>
+            <path d="M0,335 L800,335 L800,375 L0,375 Z" fill="#95a5a6" opacity="0.8"/>
         </svg>""",
     "Misty Apothecary Clearing": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-            <rect width="800" height="230" fill="#95afc0"/>
-            <path d="M0,210 Q220,130 450,195 T800,165 L800,245 L0,245 Z" fill="#686de0" opacity="0.35"/>
+            <rect width="800" height="235" fill="#829ab1"/>
+            <path d="M0,215 Q200,120 420,190 T800,155 L800,235 L0,235 Z" fill="#627d98" opacity="0.65"/>
+            <ellipse cx="220" cy="205" rx="190" ry="22" fill="#d9e2ec" opacity="0.45"/>
+            <ellipse cx="610" cy="195" rx="210" ry="25" fill="#d9e2ec" opacity="0.45"/>
             <rect y="225" width="800" height="255" fill="#486b44"/>
             <path d="M0,265 Q260,230 550,270 T800,245 L800,480 L0,480 Z" fill="#385735"/>
-            <ellipse cx="400" cy="360" rx="180" ry="65" fill="#53784e" stroke="#718093" stroke-width="4" stroke-dasharray="14,10"/>
+            <ellipse cx="400" cy="365" rx="175" ry="62" fill="#53784e" stroke="#829ab1" stroke-width="6" stroke-dasharray="16,10"/>
+            <g stroke="#6e472b" stroke-width="5">
+                <line x1="90" y1="185" x2="90" y2="245"/><line x1="175" y1="185" x2="175" y2="245"/><line x1="80" y1="192" x2="185" y2="192"/>
+            </g>
+            <path d="M105,192 L105,215 M132,192 L132,218 M158,192 L158,214" stroke="#2ecc71" stroke-width="4"/>
         </svg>""",
     "Moonlit Ruins": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-            <rect width="800" height="230" fill="#130f40"/>
-            <circle cx="150" cy="70" r="34" fill="#dff9fb" opacity="0.85"/>
-            <rect x="110" y="125" width="32" height="105" fill="#535c68"/>
-            <rect x="175" y="145" width="32" height="85" fill="#535c68"/>
-            <rect x="102" y="115" width="115" height="16" fill="#718093"/>
-            <rect x="610" y="135" width="36" height="95" fill="#535c68"/>
+            <rect width="800" height="235" fill="#130f40"/>
+            <circle cx="150" cy="70" r="36" fill="#dff9fb" opacity="0.85"/>
+            <rect x="105" y="120" width="32" height="115" fill="#535c68"/>
+            <rect x="180" y="140" width="32" height="95" fill="#535c68"/>
+            <rect x="98" y="110" width="122" height="16" fill="#718093"/>
+            <rect x="605" y="130" width="36" height="105" fill="#535c68"/>
+            <rect x="665" y="155" width="32" height="80" fill="#535c68"/>
+            <path d="M110,126 Q135,165 118,210" stroke="#2ecc71" stroke-width="4" fill="none" opacity="0.8"/>
             <rect y="225" width="800" height="255" fill="#222f3e"/>
             <path d="M0,260 Q320,230 600,265 T800,245 L800,480 L0,480 Z" fill="#1e272e"/>
+            <rect x="340" y="310" width="55" height="28" rx="4" fill="#57606f" opacity="0.75"/>
+            <rect x="420" y="365" width="65" height="32" rx="4" fill="#57606f" opacity="0.75"/>
         </svg>"""
 }
 
@@ -130,8 +171,8 @@ with left_col:
     st.subheader("🎨 Garden Palette")
     backdrop_name = st.selectbox("Scenic Backdrop", theme["backdrops"])
     category = st.radio("Category", ["Flora", "Props", "Wildlife"], horizontal=True)
-    selected_item = st.selectbox("Active Brush Item", list(theme["items"][category].keys()))
-    scale = st.slider("Brush Scale", 0.6, 1.8, 1.0, 0.1)
+    selected_item = st.selectbox("Active Item", list(theme["items"][category].keys()))
+    scale = st.slider("Item Size", 0.6, 1.8, 1.0, 0.1)
 
     active_emoji = selected_item.split(" ")[0]
     active_size = int(theme["items"][category][selected_item] * scale)
