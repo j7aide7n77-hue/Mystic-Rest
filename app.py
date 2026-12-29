@@ -667,7 +667,7 @@ with right_col:
                 }}
             }} catch (e) {{}}
         }}
-        const XP_TABLE =;
+        const XP_TABLE = [];
         (function buildXpTable() {{
             let pts = 0;
             for (let lvl = 1; lvl <= 100; lvl++) {{
