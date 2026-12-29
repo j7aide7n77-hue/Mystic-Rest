@@ -9,123 +9,210 @@ BACKDROP_SVGS = {
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="autSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#e67e22"/><stop offset="100%" stop-color="#f9e79f"/>
+                    <stop offset="0%" stop-color="#d35400"/><stop offset="55%" stop-color="#f39c12"/><stop offset="100%" stop-color="#fcf3cf"/>
                 </linearGradient>
+                <radialGradient id="sunGlow" cx="78%" cy="18%" r="35%">
+                    <stop offset="0%" stop-color="#fff9db" stop-opacity="0.9"/><stop offset="100%" stop-color="#f39c12" stop-opacity="0"/>
+                </radialGradient>
             </defs>
-            <rect width="800" height="235" fill="url(#autSky)"/>
-            <circle cx="650" cy="70" r="36" fill="#fff9db" opacity="0.85"/>
-            <g opacity="0.85">
-                <circle cx="40" cy="185" r="45" fill="#c0392b"/><circle cx="105" cy="175" r="52" fill="#d35400"/>
-                <circle cx="175" cy="190" r="42" fill="#e67e22"/><circle cx="250" cy="170" r="55" fill="#b03a2e"/>
-                <circle cx="330" cy="188" r="44" fill="#d68910"/><circle cx="485" cy="185" r="48" fill="#c0392b"/>
-                <circle cx="560" cy="172" r="56" fill="#d35400"/><circle cx="645" cy="188" r="46" fill="#e67e22"/>
-                <circle cx="725" cy="175" r="54" fill="#a04000"/><circle cx="785" cy="190" r="42" fill="#d68910"/>
+            <rect width="800" height="245" fill="url(#autSky)"/>
+            <rect width="800" height="245" fill="url(#sunGlow)"/>
+            <!-- Distant misty ridge -->
+            <path d="M0,205 Q160,135 360,185 T800,155 L800,245 L0,245 Z" fill="#a04000" opacity="0.45"/>
+            <!-- Dense layered autumn canopy -->
+            <g opacity="0.92">
+                <circle cx="30" cy="175" r="55" fill="#922b21"/><circle cx="95" cy="160" r="62" fill="#d35400"/>
+                <circle cx="170" cy="180" r="50" fill="#e67e22"/><circle cx="245" cy="155" r="65" fill="#b03a2e"/>
+                <circle cx="325" cy="178" r="52" fill="#d68910"/><circle cx="485" cy="175" r="55" fill="#922b21"/>
+                <circle cx="565" cy="160" r="65" fill="#d35400"/><circle cx="650" cy="178" r="54" fill="#e67e22"/>
+                <circle cx="730" cy="162" r="62" fill="#a04000"/><circle cx="790" cy="180" r="50" fill="#d68910"/>
             </g>
-            <g fill="#fdfefe" opacity="0.9">
-                <rect x="65" y="185" width="7" height="45"/><rect x="145" y="180" width="8" height="50"/>
-                <rect x="530" y="182" width="7" height="48"/><rect x="705" y="178" width="8" height="52"/>
+            <!-- Birch tree trunks with bark markings -->
+            <g fill="#fdfefe">
+                <rect x="60" y="165" width="9" height="65"/><rect x="145" y="160" width="10" height="70"/>
+                <rect x="235" y="165" width="8" height="65"/><rect x="535" y="162" width="9" height="68"/>
+                <rect x="625" y="168" width="8" height="62"/><rect x="715" y="158" width="10" height="72"/>
             </g>
+            <g stroke="#2c3e50" stroke-width="2">
+                <line x1="60" y1="185" x2="66" y2="185"/><line x1="148" y1="195" x2="155" y2="195"/>
+                <line x1="535" y1="190" x2="541" y2="190"/><line x1="718" y1="182" x2="725" y2="182"/>
+            </g>
+            <!-- Mossy forest floor & hills -->
             <rect y="225" width="800" height="255" fill="#5d8a3c"/>
-            <path d="M0,250 Q280,220 540,255 T800,240 L800,480 L0,480 Z" fill="#4a752c"/>
-            <g stroke="#6e472b" stroke-width="5" opacity="0.85">
-                <line x1="30" y1="210" x2="30" y2="245"/><line x1="120" y1="210" x2="120" y2="245"/><line x1="210" y1="210" x2="210" y2="245"/>
-                <line x1="20" y1="220" x2="220" y2="220"/><line x1="20" y1="234" x2="220" y2="234"/>
+            <path d="M0,255 Q260,215 530,260 T800,235 L800,480 L0,480 Z" fill="#4a752c"/>
+            <path d="M0,345 Q310,310 620,355 T800,335 L800,480 L0,480 Z" fill="#3b6120" opacity="0.6"/>
+            <!-- Wooden footbridge & creek -->
+            <path d="M0,310 Q220,285 410,305 T800,290 L800,328 Q600,342 410,322 T0,330 Z" fill="#3498db" opacity="0.75"/>
+            <rect x="365" y="282" width="85" height="52" rx="6" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/>
+            <line x1="365" y1="295" x2="450" y2="295" stroke="#5d4037" stroke-width="2"/>
+            <line x1="365" y1="310" x2="450" y2="310" stroke="#5d4037" stroke-width="2"/>
+            <line x1="365" y1="324" x2="450" y2="324" stroke="#5d4037" stroke-width="2"/>
+            <!-- Rustic split-rail fence & pumpkins -->
+            <g stroke="#6e472b" stroke-width="5">
+                <line x1="25" y1="205" x2="25" y2="245"/><line x1="115" y1="205" x2="115" y2="245"/><line x1="205" y1="205" x2="205" y2="245"/>
+                <line x1="15" y1="216" x2="215" y2="216"/><line x1="15" y1="232" x2="215" y2="232"/>
             </g>
-            <path d="M350,480 Q380,360 395,235 L420,235 Q440,360 480,480 Z" fill="#b89f7d" opacity="0.8"/>
-            <ellipse cx="412" cy="430" rx="22" ry="9" fill="#8d7352"/><ellipse cx="398" cy="375" rx="18" ry="7" fill="#8d7352"/>
-            <ellipse cx="410" cy="320" rx="15" ry="6" fill="#8d7352"/><ellipse cx="406" cy="270" rx="12" ry="5" fill="#8d7352"/>
-            <circle cx="140" cy="290" r="4" fill="#e67e22"/><circle cx="155" cy="305" r="3" fill="#c0392b"/>
-            <circle cx="620" cy="310" r="4" fill="#f1c40f"/><circle cx="645" cy="295" r="3.5" fill="#d35400"/>
+            <!-- Winding stepping-stone trail -->
+            <path d="M350,480 Q385,395 405,334 L425,334 Q445,395 485,480 Z" fill="#b89f7d" opacity="0.85"/>
+            <ellipse cx="415" cy="435" rx="24" ry="10" fill="#8d7352"/><ellipse cx="405" cy="380" rx="19" ry="8" fill="#8d7352"/>
+            <!-- Foreground corner autumn branches & drifting leaves -->
+            <path d="M0,0 L140,0 Q80,55 0,95 Z" fill="#a04000" opacity="0.85"/>
+            <path d="M800,0 L660,0 Q720,55 800,95 Z" fill="#b03a2e" opacity="0.85"/>
+            <g fill="#e67e22">
+                <ellipse cx="140" cy="270" rx="5" ry="3"/><ellipse cx="175" cy="365" rx="5" ry="3" fill="#c0392b"/>
+                <ellipse cx="640" cy="265" rx="5" ry="3" fill="#f1c40f"/><ellipse cx="685" cy="390" rx="5" ry="3"/>
+            </g>
         </svg>""",
     "Sunny Meadow": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#38ada9"/><stop offset="100%" stop-color="#c8f7ff"/>
+                    <stop offset="0%" stop-color="#2980b9"/><stop offset="50%" stop-color="#48dbfb"/><stop offset="100%" stop-color="#dff9fb"/>
                 </linearGradient>
             </defs>
-            <rect width="800" height="235" fill="url(#sunSky)"/>
-            <circle cx="110" cy="65" r="32" fill="#ffeaa7"/>
-            <g fill="#ffffff" opacity="0.9">
-                <circle cx="240" cy="65" r="22"/><circle cx="265" cy="60" r="28"/><circle cx="292" cy="67" r="20"/>
-                <circle cx="570" cy="55" r="20"/><circle cx="595" cy="50" r="26"/><circle cx="620" cy="58" r="18"/>
+            <rect width="800" height="240" fill="url(#sunSky)"/>
+            <circle cx="105" cy="65" r="36" fill="#ffeaa7"/><circle cx="105" cy="65" r="52" fill="#ffeaa7" opacity="0.3"/>
+            <g fill="#ffffff" opacity="0.92">
+                <circle cx="230" cy="65" r="24"/><circle cx="258" cy="58" r="32"/><circle cx="288" cy="66" r="22"/>
+                <circle cx="560" cy="55" r="22"/><circle cx="588" cy="48" r="30"/><circle cx="618" cy="56" r="20"/>
             </g>
-            <path d="M0,215 Q180,140 390,205 T800,170 L800,245 L0,245 Z" fill="#7bed9f"/>
-            <rect x="210" y="168" width="38" height="26" fill="#f5f6fa"/>
-            <polygon points="204,168 229,148 254,168" fill="#e55039"/>
-            <rect x="225" y="180" width="8" height="14" fill="#6e472b"/>
+            <!-- Distant mountains & rolling green hills -->
+            <path d="M0,210 L140,125 L290,210 L460,115 L640,210 L800,135 L800,240 L0,240 Z" fill="#82ccdd" opacity="0.55"/>
+            <path d="M0,215 Q190,145 400,205 T800,170 L800,245 L0,245 Z" fill="#7bed9f"/>
+            <!-- Cozy cottage + wooden windmill -->
+            <rect x="195" y="162" width="48" height="32" fill="#f5f6fa" stroke="#dcdde1" stroke-width="2"/>
+            <polygon points="188,162 219,138 250,162" fill="#e55039"/>
+            <rect x="214" y="176" width="10" height="18" fill="#6e472b"/>
+            <rect x="201" y="170" width="8" height="8" fill="#ffeaa7"/>
+            <polygon points="315,195 325,145 335,195" fill="#b89f7d"/>
+            <g stroke="#6e472b" stroke-width="3">
+                <line x1="305" y1="130" x2="345" y2="170"/><line x1="345" y1="130" x2="305" y2="170"/>
+            </g>
+            <!-- Lush layered meadow grass -->
             <rect y="225" width="800" height="255" fill="#2ed573"/>
             <path d="M0,260 Q250,220 520,265 T800,240 L800,480 L0,480 Z" fill="#26af61"/>
-            <ellipse cx="625" cy="365" rx="95" ry="38" fill="#48dbfb" stroke="#8395a7" stroke-width="5"/>
-            <ellipse cx="600" cy="360" rx="14" ry="6" fill="#2ecc71"/><ellipse cx="655" cy="372" rx="12" ry="5" fill="#2ecc71"/>
+            <path d="M0,360 Q320,330 610,375 T800,350 L800,480 L0,480 Z" fill="#209653" opacity="0.6"/>
+            <!-- Stone-rimmed lily-pad pond with reeds -->
+            <ellipse cx="625" cy="365" rx="105" ry="42" fill="#48dbfb" stroke="#95a5a6" stroke-width="6"/>
+            <ellipse cx="615" cy="358" rx="65" ry="20" fill="#82ccdd" opacity="0.5"/>
+            <ellipse cx="595" cy="362" rx="15" ry="6" fill="#2ecc71"/><circle cx="595" cy="360" r="3" fill="#ff9ff3"/>
+            <ellipse cx="658" cy="372" rx="13" ry="5" fill="#2ecc71"/>
+            <!-- Wildflower clusters & grass tufts -->
             <g>
-                <circle cx="130" cy="330" r="4" fill="#ff9ff3"/><circle cx="145" cy="342" r="4" fill="#feca57"/><circle cx="120" cy="348" r="3.5" fill="#ffffff"/>
-                <circle cx="340" cy="390" r="4" fill="#ff6b6b"/><circle cx="358" cy="382" r="4" fill="#feca57"/><circle cx="350" cy="402" r="3.5" fill="#ffffff"/>
+                <circle cx="120" cy="310" r="4.5" fill="#ff9ff3"/><circle cx="138" cy="322" r="4.5" fill="#feca57"/><circle cx="112" cy="328" r="4" fill="#ffffff"/>
+                <circle cx="310" cy="385" r="4.5" fill="#ff6b6b"/><circle cx="328" cy="378" r="4.5" fill="#feca57"/><circle cx="320" cy="398" r="4" fill="#ffffff"/>
+                <circle cx="465" cy="295" r="4" fill="#ff9ff3"/><circle cx="480" cy="305" r="4" fill="#ffffff"/>
             </g>
         </svg>""",
     "Twilight Firefly Glade": """
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="twiSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0a1931"/><stop offset="100%" stop-color="#3b5998"/>
+                    <stop offset="0%" stop-color="#060c1f"/><stop offset="55%" stop-color="#1e3799"/><stop offset="100%" stop-color="#4a69bd"/>
                 </linearGradient>
             </defs>
-            <rect width="800" height="235" fill="url(#twiSky)"/>
-            <circle cx="660" cy="65" r="28" fill="#f6e58d" opacity="0.9"/>
-            <g fill="#ffffff" opacity="0.8">
-                <circle cx="110" cy="45" r="2"/><circle cx="240" cy="75" r="1.5"/><circle cx="360" cy="35" r="2.5"/>
-                <circle cx="490" cy="60" r="2"/><circle cx="570" cy="30" r="1.5"/><circle cx="745" cy="50" r="2"/>
+            <rect width="800" height="240" fill="url(#twiSky)"/>
+            <circle cx="660" cy="65" r="30" fill="#f6e58d"/><circle cx="660" cy="65" r="55" fill="#f6e58d" opacity="0.2"/>
+            <g fill="#ffffff" opacity="0.85">
+                <circle cx="95" cy="40" r="2"/><circle cx="185" cy="80" r="1.5"/><circle cx="290" cy="35" r="2.5"/>
+                <circle cx="410" cy="65" r="2"/><circle cx="520" cy="30" r="1.5"/><circle cx="750" cy="45" r="2"/>
             </g>
-            <path d="M0,225 L45,140 L90,225 L135,125 L185,225 L230,145 L275,225 L520,225 L570,130 L620,225 L670,145 L720,225 L765,135 L800,225 Z" fill="#162447"/>
-            <rect y="225" width="800" height="255" fill="#1b262c"/>
-            <path d="M0,255 Q300,225 580,260 T800,245 L800,480 L0,480 Z" fill="#25343d"/>
-            <g fill="#f9ca24" opacity="0.75">
-                <circle cx="180" cy="280" r="4"/><circle cx="310" cy="250" r="3"/><circle cx="460" cy="295" r="4.5"/>
-                <circle cx="590" cy="265" r="3.5"/><circle cx="690" cy="320" r="4"/><circle cx="240" cy="360" r="3"/>
+            <!-- Double-layered pine forest silhouettes -->
+            <path d="M0,225 L40,145 L80,225 L125,130 L170,225 L215,150 L260,225 L510,225 L555,135 L600,225 L650,145 L700,225 L750,135 L800,225 Z" fill="#1e3799" opacity="0.7"/>
+            <path d="M0,235 L55,130 L110,235 L165,115 L220,235 L275,140 L325,235 L485,235 L540,120 L595,235 L650,135 L705,235 L760,125 L800,235 Z" fill="#0c1836"/>
+            <!-- Misty twilight glade floor & glowing stream -->
+            <rect y="225" width="800" height="255" fill="#18222b"/>
+            <path d="M0,255 Q300,225 580,260 T800,245 L800,480 L0,480 Z" fill="#212f3b"/>
+            <ellipse cx="400" cy="360" rx="165" ry="55" fill="#2c3e50" stroke="#4a69bd" stroke-width="3" opacity="0.7"/>
+            <!-- Glowing firefly lanterns & floating lights -->
+            <g fill="#f9ca24">
+                <circle cx="160" cy="275" r="4"/><circle cx="160" cy="275" r="12" opacity="0.25"/>
+                <circle cx="310" cy="245" r="3.5"/><circle cx="310" cy="245" r="10" opacity="0.25"/>
+                <circle cx="470" cy="290" r="4.5"/><circle cx="470" cy="290" r="14" opacity="0.25"/>
+                <circle cx="620" cy="260" r="4"/><circle cx="620" cy="260" r="12" opacity="0.25"/>
+                <circle cx="690" cy="340" r="3.5"/><circle cx="220" cy="370" r="4"/>
             </g>
         </svg>""",
-    "Castle Stone Cloister": """
+    "Castle Stone Cloister": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-            <rect width="800" height="235" fill="#82ccdd"/>
-            <rect x="30" y="90" width="740" height="145" fill="#7f8fa6"/>
-            <path d="M30,90 L30,65 L65,65 L65,90 L105,90 L105,65 L140,65 L140,90 L180,90 L180,65 L215,65 L215,90 L585,90 L585,65 L620,65 L620,90 L660,90 L660,65 L695,65 L695,90 L735,90 L735,65 L770,65 L770,90 Z" fill="#57606f"/>
-            <rect x="120" y="125" width="44" height="75" rx="22" fill="#2f3542" stroke="#dcdde1" stroke-width="4"/>
-            <rect x="635" y="125" width="44" height="75" rx="22" fill="#2f3542" stroke="#dcdde1" stroke-width="4"/>
-            <rect x="335" y="115" width="130" height="120" rx="65" fill="#2f3542" stroke="#57606f" stroke-width="6"/>
-            <circle cx="295" cy="145" r="7" fill="#ff9f1a"/><circle cx="505" cy="145" r="7" fill="#ff9f1a"/>
+            <defs>
+                <linearGradient id="casSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#60a3bc"/><stop offset="100%" stop-color="#dff9fb"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="235" fill="url(#casSky)"/>
+            <rect x="20" y="45" width="75" height="190" fill="#636e72"/>
+            <polygon points="12,45 57,10 102,45" fill="#b33939"/>
+            <rect x="705" y="45" width="75" height="190" fill="#636e72"/>
+            <polygon points="698,45 743,10 788,45" fill="#b33939"/>
+            <rect x="95" y="95" width="610" height="140" fill="#7f8fa6"/>
+            <path d="M95,95 L95,70 L130,70 L130,95 L170,95 L170,70 L205,70 L205,95 L245,95 L245,70 L280,70 L280,95 L520,95 L520,70 L555,70 L555,95 L595,95 L595,70 L630,70 L630,95 L670,95 L670,70 L705,70 L705,95 Z" fill="#57606f"/>
+            <rect x="145" y="122" width="48" height="82" rx="24" fill="#2f3542" stroke="#dcdde1" stroke-width="4"/>
+            <rect x="155" y="132" width="28" height="62" rx="14" fill="#3498db" opacity="0.55"/>
+            <rect x="607" y="122" width="48" height="82" rx="24" fill="#2f3542" stroke="#dcdde1" stroke-width="4"/>
+            <rect x="617" y="132" width="28" height="62" rx="14" fill="#3498db" opacity="0.55"/>
+            <rect x="335" y="115" width="130" height="120" rx="65" fill="#1e272e" stroke="#57606f" stroke-width="7"/>
+            <path d="M365,125 L365,235 M390,118 L390,235 M415,118 L415,235 M440,125 L440,235 M340,165 L460,165 M338,195 L462,195" stroke="#57606f" stroke-width="3"/>
+            <polygon points="275,110 305,110 305,175 290,162 275,175" fill="#b33939"/>
+            <polygon points="495,110 525,110 525,175 510,162 495,175" fill="#b33939"/>
             <rect y="225" width="800" height="255" fill="#4a6b48"/>
+            <path d="M0,255 Q240,235 400,255 T800,245 L800,480 L0,480 Z" fill="#3d5c3b"/>
             <path d="M335,480 L360,235 L440,235 L465,480 Z" fill="#a4b0be"/>
-            <path d="M0,335 L800,335 L800,375 L0,375 Z" fill="#95a5a6" opacity="0.8"/>
-        </svg>""",
-    "Misty Apothecary Clearing": """
+            <path d="M0,335 L800,335 L800,375 L0,375 Z" fill="#95a5a6" opacity="0.85"/>
+        </svg>''',
+    "Misty Apothecary Clearing": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-            <rect width="800" height="235" fill="#829ab1"/>
-            <path d="M0,215 Q200,120 420,190 T800,155 L800,235 L0,235 Z" fill="#627d98" opacity="0.65"/>
-            <ellipse cx="220" cy="205" rx="190" ry="22" fill="#d9e2ec" opacity="0.45"/>
-            <ellipse cx="610" cy="195" rx="210" ry="25" fill="#d9e2ec" opacity="0.45"/>
+            <defs>
+                <linearGradient id="apoSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#627d98"/><stop offset="100%" stop-color="#bcccdc"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="235" fill="url(#apoSky)"/>
+            <path d="M0,210 Q180,115 390,185 T800,145 L800,235 L0,235 Z" fill="#486581" opacity="0.7"/>
+            <g fill="#243b53" opacity="0.65">
+                <circle cx="55" cy="185" r="48"/><circle cx="120" cy="175" r="55"/><circle cx="680" cy="175" r="52"/><circle cx="750" cy="185" r="48"/>
+            </g>
+            <ellipse cx="210" cy="212" rx="220" ry="24" fill="#f0f4f8" opacity="0.5"/>
+            <ellipse cx="600" cy="202" rx="240" ry="26" fill="#f0f4f8" opacity="0.5"/>
             <rect y="225" width="800" height="255" fill="#486b44"/>
             <path d="M0,265 Q260,230 550,270 T800,245 L800,480 L0,480 Z" fill="#385735"/>
-            <ellipse cx="400" cy="365" rx="175" ry="62" fill="#53784e" stroke="#829ab1" stroke-width="6" stroke-dasharray="16,10"/>
+            <ellipse cx="400" cy="365" rx="185" ry="66" fill="#53784e" stroke="#9fb3c8" stroke-width="6" stroke-dasharray="16,10"/>
+            <ellipse cx="400" cy="365" rx="115" ry="38" fill="#486b44" stroke="#9fb3c8" stroke-width="4" stroke-dasharray="10,8"/>
             <g stroke="#6e472b" stroke-width="5">
-                <line x1="90" y1="185" x2="90" y2="245"/><line x1="175" y1="185" x2="175" y2="245"/><line x1="80" y1="192" x2="185" y2="192"/>
+                <line x1="75" y1="180" x2="75" y2="245"/><line x1="175" y1="180" x2="175" y2="245"/><line x1="65" y1="188" x2="185" y2="188"/>
             </g>
-            <path d="M105,192 L105,215 M132,192 L132,218 M158,192 L158,214" stroke="#2ecc71" stroke-width="4"/>
-        </svg>""",
-    "Moonlit Ruins": """
+            <path d="M95,188 L95,216 M125,188 L125,220 M155,188 L155,214" stroke="#2ecc71" stroke-width="5"/>
+            <rect x="635" y="212" width="85" height="32" rx="3" fill="#6e472b"/>
+            <circle cx="655" cy="205" r="6" fill="#9b59b6"/><circle cx="678" cy="205" r="6" fill="#2ecc71"/><circle cx="700" cy="205" r="6" fill="#3498db"/>
+        </svg>''',
+    "Moonlit Ruins": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-            <rect width="800" height="235" fill="#130f40"/>
-            <circle cx="150" cy="70" r="36" fill="#dff9fb" opacity="0.85"/>
-            <rect x="105" y="120" width="32" height="115" fill="#535c68"/>
-            <rect x="180" y="140" width="32" height="95" fill="#535c68"/>
-            <rect x="98" y="110" width="122" height="16" fill="#718093"/>
-            <rect x="605" y="130" width="36" height="105" fill="#535c68"/>
-            <rect x="665" y="155" width="32" height="80" fill="#535c68"/>
-            <path d="M110,126 Q135,165 118,210" stroke="#2ecc71" stroke-width="4" fill="none" opacity="0.8"/>
-            <rect y="225" width="800" height="255" fill="#222f3e"/>
-            <path d="M0,260 Q320,230 600,265 T800,245 L800,480 L0,480 Z" fill="#1e272e"/>
-            <rect x="340" y="310" width="55" height="28" rx="4" fill="#57606f" opacity="0.75"/>
-            <rect x="420" y="365" width="65" height="32" rx="4" fill="#57606f" opacity="0.75"/>
-        </svg>"""
+            <defs>
+                <linearGradient id="ruinSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#090726"/><stop offset="100%" stop-color="#2c3e50"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="235" fill="url(#ruinSky)"/>
+            <circle cx="150" cy="68" r="38" fill="#dff9fb" opacity="0.9"/><circle cx="150" cy="68" r="65" fill="#dff9fb" opacity="0.2"/>
+            <g fill="#ffffff" opacity="0.8">
+                <circle cx="310" cy="45" r="2"/><circle cx="450" cy="70" r="1.5"/><circle cx="590" cy="35" r="2.5"/><circle cx="720" cy="60" r="2"/>
+            </g>
+            <rect x="95" y="115" width="34" height="120" fill="#535c68"/>
+            <rect x="175" y="135" width="34" height="100" fill="#535c68"/>
+            <rect x="88" y="102" width="130" height="18" fill="#718093"/>
+            <rect x="355" y="145" width="32" height="90" fill="#485460"/>
+            <rect x="435" y="125" width="32" height="110" fill="#485460"/>
+            <polygon points="348,145 411,105 474,125 474,138 411,120 348,155" fill="#718093"/>
+            <rect x="615" y="125" width="36" height="110" fill="#535c68"/>
+            <rect x="680" y="155" width="32" height="80" fill="#535c68"/>
+            <path d="M102,120 Q130,165 112,215 M182,140 Q165,180 185,220 M442,135 Q420,175 445,215" stroke="#2ecc71" stroke-width="4" fill="none" opacity="0.75"/>
+            <rect y="225" width="800" height="255" fill="#1e272e"/>
+            <path d="M0,260 Q320,230 600,265 T800,245 L800,480 L0,480 Z" fill="#182026"/>
+            <g fill="#57606f" opacity="0.75">
+                <rect x="330" y="295" width="62" height="28" rx="5"/><rect x="415" y="345" width="72" height="32" rx="5"/>
+                <rect x="350" y="405" width="68" height="30" rx="5"/><rect x="240" y="365" width="48" height="22" rx="4"/>
+            </g>
+        </svg>'''
 }
 
 THEMES = {
@@ -198,7 +285,7 @@ with right_col:
     bg_svg = BACKDROP_SVGS[backdrop_name]
     items_json = json.dumps(st.session_state.garden_items)
 
-    interactive_canvas = f"""
+    interactive_canvas = f'''
     <style>
         @keyframes flutter {{
             0%, 100% {{ transform: translate(-50%, -85%) translateY(0px) rotate(-4deg); }}
@@ -295,5 +382,5 @@ with right_col:
 
         render();
     </script>
-    """
+    '''
     components.html(interactive_canvas, height=500)
