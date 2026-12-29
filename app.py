@@ -2,10 +2,10 @@ import json
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.set_page_config(page_title="GreenSpot: Cozy Diorama Studio", page_icon="🌿", layout="wide")
+st.set_page_config(page_title="Mystic Rest", page_icon="🌿", layout="wide")
 
 BACKDROP_SVGS = {
-    "New England Autumn Woods": """
+    "New England Autumn Woods": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="autSky" x1="0" y1="0" x2="0" y2="1">
@@ -17,9 +17,7 @@ BACKDROP_SVGS = {
             </defs>
             <rect width="800" height="245" fill="url(#autSky)"/>
             <rect width="800" height="245" fill="url(#sunGlow)"/>
-            <!-- Distant misty ridge -->
             <path d="M0,205 Q160,135 360,185 T800,155 L800,245 L0,245 Z" fill="#a04000" opacity="0.45"/>
-            <!-- Dense layered autumn canopy -->
             <g opacity="0.92">
                 <circle cx="30" cy="175" r="55" fill="#922b21"/><circle cx="95" cy="160" r="62" fill="#d35400"/>
                 <circle cx="170" cy="180" r="50" fill="#e67e22"/><circle cx="245" cy="155" r="65" fill="#b03a2e"/>
@@ -27,7 +25,6 @@ BACKDROP_SVGS = {
                 <circle cx="565" cy="160" r="65" fill="#d35400"/><circle cx="650" cy="178" r="54" fill="#e67e22"/>
                 <circle cx="730" cy="162" r="62" fill="#a04000"/><circle cx="790" cy="180" r="50" fill="#d68910"/>
             </g>
-            <!-- Birch tree trunks with bark markings -->
             <g fill="#fdfefe">
                 <rect x="60" y="165" width="9" height="65"/><rect x="145" y="160" width="10" height="70"/>
                 <rect x="235" y="165" width="8" height="65"/><rect x="535" y="162" width="9" height="68"/>
@@ -37,33 +34,28 @@ BACKDROP_SVGS = {
                 <line x1="60" y1="185" x2="66" y2="185"/><line x1="148" y1="195" x2="155" y2="195"/>
                 <line x1="535" y1="190" x2="541" y2="190"/><line x1="718" y1="182" x2="725" y2="182"/>
             </g>
-            <!-- Mossy forest floor & hills -->
             <rect y="225" width="800" height="255" fill="#5d8a3c"/>
             <path d="M0,255 Q260,215 530,260 T800,235 L800,480 L0,480 Z" fill="#4a752c"/>
             <path d="M0,345 Q310,310 620,355 T800,335 L800,480 L0,480 Z" fill="#3b6120" opacity="0.6"/>
-            <!-- Wooden footbridge & creek -->
             <path d="M0,310 Q220,285 410,305 T800,290 L800,328 Q600,342 410,322 T0,330 Z" fill="#3498db" opacity="0.75"/>
             <rect x="365" y="282" width="85" height="52" rx="6" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/>
             <line x1="365" y1="295" x2="450" y2="295" stroke="#5d4037" stroke-width="2"/>
             <line x1="365" y1="310" x2="450" y2="310" stroke="#5d4037" stroke-width="2"/>
             <line x1="365" y1="324" x2="450" y2="324" stroke="#5d4037" stroke-width="2"/>
-            <!-- Rustic split-rail fence & pumpkins -->
             <g stroke="#6e472b" stroke-width="5">
                 <line x1="25" y1="205" x2="25" y2="245"/><line x1="115" y1="205" x2="115" y2="245"/><line x1="205" y1="205" x2="205" y2="245"/>
                 <line x1="15" y1="216" x2="215" y2="216"/><line x1="15" y1="232" x2="215" y2="232"/>
             </g>
-            <!-- Winding stepping-stone trail -->
             <path d="M350,480 Q385,395 405,334 L425,334 Q445,395 485,480 Z" fill="#b89f7d" opacity="0.85"/>
             <ellipse cx="415" cy="435" rx="24" ry="10" fill="#8d7352"/><ellipse cx="405" cy="380" rx="19" ry="8" fill="#8d7352"/>
-            <!-- Foreground corner autumn branches & drifting leaves -->
             <path d="M0,0 L140,0 Q80,55 0,95 Z" fill="#a04000" opacity="0.85"/>
             <path d="M800,0 L660,0 Q720,55 800,95 Z" fill="#b03a2e" opacity="0.85"/>
             <g fill="#e67e22">
                 <ellipse cx="140" cy="270" rx="5" ry="3"/><ellipse cx="175" cy="365" rx="5" ry="3" fill="#c0392b"/>
                 <ellipse cx="640" cy="265" rx="5" ry="3" fill="#f1c40f"/><ellipse cx="685" cy="390" rx="5" ry="3"/>
             </g>
-        </svg>""",
-    "Sunny Meadow": """
+        </svg>''',
+    "Sunny Meadow": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1">
@@ -76,10 +68,8 @@ BACKDROP_SVGS = {
                 <circle cx="230" cy="65" r="24"/><circle cx="258" cy="58" r="32"/><circle cx="288" cy="66" r="22"/>
                 <circle cx="560" cy="55" r="22"/><circle cx="588" cy="48" r="30"/><circle cx="618" cy="56" r="20"/>
             </g>
-            <!-- Distant mountains & rolling green hills -->
             <path d="M0,210 L140,125 L290,210 L460,115 L640,210 L800,135 L800,240 L0,240 Z" fill="#82ccdd" opacity="0.55"/>
             <path d="M0,215 Q190,145 400,205 T800,170 L800,245 L0,245 Z" fill="#7bed9f"/>
-            <!-- Cozy cottage + wooden windmill -->
             <rect x="195" y="162" width="48" height="32" fill="#f5f6fa" stroke="#dcdde1" stroke-width="2"/>
             <polygon points="188,162 219,138 250,162" fill="#e55039"/>
             <rect x="214" y="176" width="10" height="18" fill="#6e472b"/>
@@ -88,23 +78,20 @@ BACKDROP_SVGS = {
             <g stroke="#6e472b" stroke-width="3">
                 <line x1="305" y1="130" x2="345" y2="170"/><line x1="345" y1="130" x2="305" y2="170"/>
             </g>
-            <!-- Lush layered meadow grass -->
             <rect y="225" width="800" height="255" fill="#2ed573"/>
             <path d="M0,260 Q250,220 520,265 T800,240 L800,480 L0,480 Z" fill="#26af61"/>
             <path d="M0,360 Q320,330 610,375 T800,350 L800,480 L0,480 Z" fill="#209653" opacity="0.6"/>
-            <!-- Stone-rimmed lily-pad pond with reeds -->
             <ellipse cx="625" cy="365" rx="105" ry="42" fill="#48dbfb" stroke="#95a5a6" stroke-width="6"/>
             <ellipse cx="615" cy="358" rx="65" ry="20" fill="#82ccdd" opacity="0.5"/>
             <ellipse cx="595" cy="362" rx="15" ry="6" fill="#2ecc71"/><circle cx="595" cy="360" r="3" fill="#ff9ff3"/>
             <ellipse cx="658" cy="372" rx="13" ry="5" fill="#2ecc71"/>
-            <!-- Wildflower clusters & grass tufts -->
             <g>
                 <circle cx="120" cy="310" r="4.5" fill="#ff9ff3"/><circle cx="138" cy="322" r="4.5" fill="#feca57"/><circle cx="112" cy="328" r="4" fill="#ffffff"/>
                 <circle cx="310" cy="385" r="4.5" fill="#ff6b6b"/><circle cx="328" cy="378" r="4.5" fill="#feca57"/><circle cx="320" cy="398" r="4" fill="#ffffff"/>
                 <circle cx="465" cy="295" r="4" fill="#ff9ff3"/><circle cx="480" cy="305" r="4" fill="#ffffff"/>
             </g>
-        </svg>""",
-    "Twilight Firefly Glade": """
+        </svg>''',
+    "Twilight Firefly Glade": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
                 <linearGradient id="twiSky" x1="0" y1="0" x2="0" y2="1">
@@ -117,14 +104,11 @@ BACKDROP_SVGS = {
                 <circle cx="95" cy="40" r="2"/><circle cx="185" cy="80" r="1.5"/><circle cx="290" cy="35" r="2.5"/>
                 <circle cx="410" cy="65" r="2"/><circle cx="520" cy="30" r="1.5"/><circle cx="750" cy="45" r="2"/>
             </g>
-            <!-- Double-layered pine forest silhouettes -->
             <path d="M0,225 L40,145 L80,225 L125,130 L170,225 L215,150 L260,225 L510,225 L555,135 L600,225 L650,145 L700,225 L750,135 L800,225 Z" fill="#1e3799" opacity="0.7"/>
             <path d="M0,235 L55,130 L110,235 L165,115 L220,235 L275,140 L325,235 L485,235 L540,120 L595,235 L650,135 L705,235 L760,125 L800,235 Z" fill="#0c1836"/>
-            <!-- Misty twilight glade floor & glowing stream -->
             <rect y="225" width="800" height="255" fill="#18222b"/>
             <path d="M0,255 Q300,225 580,260 T800,245 L800,480 L0,480 Z" fill="#212f3b"/>
             <ellipse cx="400" cy="360" rx="165" ry="55" fill="#2c3e50" stroke="#4a69bd" stroke-width="3" opacity="0.7"/>
-            <!-- Glowing firefly lanterns & floating lights -->
             <g fill="#f9ca24">
                 <circle cx="160" cy="275" r="4"/><circle cx="160" cy="275" r="12" opacity="0.25"/>
                 <circle cx="310" cy="245" r="3.5"/><circle cx="310" cy="245" r="10" opacity="0.25"/>
@@ -132,7 +116,7 @@ BACKDROP_SVGS = {
                 <circle cx="620" cy="260" r="4"/><circle cx="620" cy="260" r="12" opacity="0.25"/>
                 <circle cx="690" cy="340" r="3.5"/><circle cx="220" cy="370" r="4"/>
             </g>
-        </svg>""",
+        </svg>''',
     "Castle Stone Cloister": '''
         <svg viewBox="0 0 800 480" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
             <defs>
@@ -216,7 +200,7 @@ BACKDROP_SVGS = {
 }
 
 THEMES = {
-    "🌿 Classic GreenSpot": {
+    "🌿 Enchanted Garden": {
         "currency": "Dewdrops 💧",
         "backdrops": ["New England Autumn Woods", "Sunny Meadow", "Twilight Firefly Glade"],
         "items": {
@@ -245,7 +229,7 @@ if "garden_items" not in st.session_state:
 
 top_l, top_r = st.columns([2, 1])
 with top_l:
-    st.title("🌿 GreenSpot: Cozy Diorama Studio")
+    st.title("🌿 Mystic Rest")
 with top_r:
     active_theme_name = st.radio("World Theme", list(THEMES.keys()), horizontal=True)
 
@@ -255,7 +239,7 @@ st.caption(f"**How to Play:** **Drag & drop** any item directly on the canvas to
 left_col, right_col = st.columns([1, 2.5])
 
 with left_col:
-    st.subheader("🎨 Garden Palette")
+    st.subheader("🎨 Sanctuary Palette")
     backdrop_name = st.selectbox("Scenic Backdrop", theme["backdrops"])
     category = st.radio("Category", ["Flora", "Props", "Wildlife"], horizontal=True)
     selected_item = st.selectbox("Active Item", list(theme["items"][category].keys()))
@@ -277,7 +261,7 @@ with left_col:
         st.session_state.garden_items.pop()
         st.rerun()
 
-    if st.button("🧹 Clear Garden", use_container_width=True):
+    if st.button("🧹 Clear Sanctuary", use_container_width=True):
         st.session_state.garden_items = []
         st.rerun()
 
