@@ -418,12 +418,26 @@ if design_mode:
                         st.session_state.action_cmd = f"npchelp|{n['id']}|{time.time()}"
                     if b_req.button(f"🎁 Fill Request ({n['req_qty']}x)", key=f"npcreq_{save_key}_{n['id']}", use_container_width=True):
                         st.session_state.action_cmd = f"npcreq|{n['id']}|{time.time()}"
-        with tab_quests:
+                with tab_quests:
             st.markdown("### 📜 Quests, Requests & Rewards Hub")
-            q_sub = st.radio("Quest Log View", ["🎁 Claim Rewards", "📖 Story", "📅 Daily", "🗓️ Weekly", "🌙 Monthly"], horizontal=True)
+            q_sub = st.radio("Quest Log View", ["🎁 Claim All Ready", "📖 Story", "📅 Daily", "🗓️ Weekly", "🌙 Monthly"], horizontal=True)
 
-            if q_sub == "🎁 Claim Rewards":
-                st.info("Click any **Claim** button below when you meet the quest requirements! All rewards are tracked live in your browser save.")
+            daily_quests = [
+                {"id": "d1", "lvl": 1, "title": "Daily I: Morning Sanctuary Care", "task": "Tend your sanctuary 2 times today", "xp": 45, "rew": 40},
+                {"id": "d2", "lvl": 5, "title": "Daily II: Sparkle Gatherer", "task": "Harvest 3 magic sparkles today", "xp": 95, "rew": 85},
+                {"id": "d3", "lvl": 15, "title": "Daily III: Sanctuary Architect", "task": "Place 4 items across your plots today", "xp": 210, "rew": 190}
+            ]
+            weekly_quests = [
+                {"id": "w1", "lvl": 1, "title": "Weekly I: Harvest Festival", "task": "Gather 15 magic sparkles total", "xp": 450, "rew": 400},
+                {"id": "w2", "lvl": 10, "title": "Weekly II: Devoted Caretaker", "task": "Tend your sanctuary 12 times total", "xp": 350, "rew": 300}
+            ]
+            monthly_quests = [
+                {"id": "m1", "lvl": 1, "title": "Monthly I: Grand Sanctuary Patron", "task": "Tend your sanctuary 50 times total", "xp": 1500, "rew": 1400},
+                {"id": "m2", "lvl": 15, "title": "Monthly II: Master Material Collector", "task": "Harvest 60 magic sparkles total", "xp": 2000, "rew": 1800}
+            ]
+
+            if q_sub == "🎁 Claim All Ready":
+                st.info("Click any **Claim** button below once you meet the quest requirements! All progress is saved automatically.")
                 c_r1, c_r2 = st.columns(2)
                 if c_r1.button("📖 Claim Story Chapter", key=f"q_story_{save_key}", use_container_width=True, type="primary"):
                     st.session_state.action_cmd = f"claim_story|{time.time()}"
@@ -435,29 +449,48 @@ if design_mode:
                 if c_r4.button("📅 Claim Daily III (Place 4x)", key=f"q_d3_{save_key}", use_container_width=True):
                     st.session_state.action_cmd = f"claim_daily|d3|{time.time()}"
                 c_r5, c_r6 = st.columns(2)
-                if c_r5.button("🗓️ Claim Weekly (15 Harvests)", key=f"q_w1_{save_key}", use_container_width=True):
+                if c_r5.button("🗓️ Claim Weekly I (15 Harvests)", key=f"q_w1_{save_key}", use_container_width=True):
                     st.session_state.action_cmd = f"claim_weekly|w1|{time.time()}"
-                if c_r6.button("🌙 Claim Monthly (50 Tends)", key=f"q_m1_{save_key}", use_container_width=True):
+                if c_r6.button("🗓️ Claim Weekly II (12 Tends)", key=f"q_w2_{save_key}", use_container_width=True):
+                    st.session_state.action_cmd = f"claim_weekly|w2|{time.time()}"
+                c_r7, c_r8 = st.columns(2)
+                if c_r7.button("🌙 Claim Monthly I (50 Tends)", key=f"q_m1_{save_key}", use_container_width=True):
                     st.session_state.action_cmd = f"claim_monthly|m1|{time.time()}"
+                if c_r8.button("🌙 Claim Monthly II (60 Harvests)", key=f"q_m2_{save_key}", use_container_width=True):
+                    st.session_state.action_cmd = f"claim_monthly|m2|{time.time()}"
 
             elif q_sub == "📖 Story":
                 for q in world_stories:
                     with st.expander(f"Lvl {q['lvl']}: {q['title']}", expanded=(q["lvl"] == 1)):
                         st.write(f"**Required Item:** {q['req_item']} | **Flora:** {q['flora']} | **Decor:** {q['decor']} | **Wildlife:** {q['wild']} | **Tends:** {q['tends']}")
                         st.success(f"**Reward:** +{q['xp']} XP & +{q['rew']} {currency_label}")
+                        if st.button(f"✨ Claim {q['title']}", key=f"st_btn_{save_key}_{q['lvl']}", use_container_width=True):
+                            st.session_state.action_cmd = f"claim_story|{time.time()}"
 
             elif q_sub == "📅 Daily":
-                st.write("• **Daily I (Lvl 1+):** Tend your sanctuary **2 times** today → **+45 XP & +40 Currency**")
-                st.write("• **Daily II (Lvl 5+):** Harvest **3 magic sparkles** today → **+95 XP & +85 Currency**")
-                st.write("• **Daily III (Lvl 15+):** Place **4 items** in your plots today → **+210 XP & +190 Currency**")
+                for dq in daily_quests:
+                    with st.expander(f"Lvl {dq['lvl']}+ • {dq['title']}", expanded=True):
+                        st.write(f"**Task:** {dq['task']}")
+                        st.success(f"**Reward:** +{dq['xp']} XP & +{dq['rew']} {currency_label}")
+                        if st.button(f"🎁 Claim {dq['title']}", key=f"btn_{save_key}_{dq['id']}", use_container_width=True):
+                            st.session_state.action_cmd = f"claim_daily|{dq['id']}|{time.time()}"
 
             elif q_sub == "🗓️ Weekly":
-                st.write("• **Weekly Harvest Festival:** Gather **15 magic sparkles** this week → **+450 XP & +400 Currency**")
-                st.write("• **Weekly Caretaker:** Tend **12 times** this week → **+350 XP & +300 Currency**")
+                for wq in weekly_quests:
+                    with st.expander(f"Lvl {wq['lvl']}+ • {wq['title']}", expanded=True):
+                        st.write(f"**Task:** {wq['task']}")
+                        st.success(f"**Reward:** +{wq['xp']} XP & +{wq['rew']} {currency_label}")
+                        if st.button(f"🎁 Claim {wq['title']}", key=f"btn_{save_key}_{wq['id']}", use_container_width=True):
+                            st.session_state.action_cmd = f"claim_weekly|{wq['id']}|{time.time()}"
 
             elif q_sub == "🌙 Monthly":
-                st.write("• **Monthly Grand Patron:** Tend **50 times** this month → **+1,500 XP & +1,400 Currency**")
-                st.write("• **Monthly Master Collector:** Harvest **60 sparkles** this month → **+2,000 XP & +1,800 Currency**")
+                for mq in monthly_quests:
+                    with st.expander(f"Lvl {mq['lvl']}+ • {mq['title']}", expanded=True):
+                        st.write(f"**Task:** {mq['task']}")
+                        st.success(f"**Reward:** +{mq['xp']} XP & +{mq['rew']} {currency_label}")
+                        if st.button(f"🎁 Claim {mq['title']}", key=f"btn_{save_key}_{mq['id']}", use_container_width=True):
+                            st.session_state.action_cmd = f"claim_monthly|{mq['id']}|{time.time()}"
+
         with tab_guide:
             st.markdown("### 📖 Sanctuary Field Guide")
             total_items = sum(len(v) for v in theme["items"].values())
@@ -977,15 +1010,19 @@ with right_col:
                 else if (did === 'd3' && lvl >= 15 && acct.dailyPlaced >= 4) {{ acct.dailyClaimed.push('d3'); acct.xp += 210; acct.currency += 190; showToast("📅 Daily III Claimed! +210 XP & +190"); saveAll(); }}
                 else showToast("🔒 Daily requirements not met yet!");
             }}
-            else if (incomingCmd.startsWith('claim_weekly|')) {{
-                if (acct.weeklyClaimed.includes('w1')) showToast("✅ Weekly already claimed!");
-                else if (acct.totalHarvests >= 15) {{ acct.weeklyClaimed.push('w1'); acct.xp += 450; acct.currency += 400; showToast("🗓️ Weekly Claimed! +450 XP & +400"); saveAll(); }}
-                else showToast(`🔒 Need 15 harvests (${{acct.totalHarvests}}/15)`);
+                       else if (incomingCmd.startsWith('claim_weekly|')) {{
+                const wid = parts.at(1);
+                if (acct.weeklyClaimed.includes(wid)) showToast("✅ Weekly already claimed!");
+                else if (wid === 'w1' && acct.totalHarvests >= 15) {{ acct.weeklyClaimed.push('w1'); acct.xp += 450; acct.currency += 400; showToast("🗓️ Weekly I Claimed! +450 XP & +400"); saveAll(); }}
+                else if (wid === 'w2' && lvl >= 10 && acct.totalTends >= 12) {{ acct.weeklyClaimed.push('w2'); acct.xp += 350; acct.currency += 300; showToast("🗓️ Weekly II Claimed! +350 XP & +300"); saveAll(); }}
+                else showToast("🔒 Weekly requirements not met yet!");
             }}
             else if (incomingCmd.startsWith('claim_monthly|')) {{
-                if (acct.monthlyClaimed.includes('m1')) showToast("✅ Monthly already claimed!");
-                else if (acct.totalTends >= 50) {{ acct.monthlyClaimed.push('m1'); acct.xp += 1500; acct.currency += 1400; showToast("🌙 Monthly Claimed! +1,500 XP & +1,400"); saveAll(); }}
-                else showToast(`🔒 Need 50 tends (${{acct.totalTends}}/50)`);
+                const mid = parts.at(1);
+                if (acct.monthlyClaimed.includes(mid)) showToast("✅ Monthly already claimed!");
+                else if (mid === 'm1' && acct.totalTends >= 50) {{ acct.monthlyClaimed.push('m1'); acct.xp += 1500; acct.currency += 1400; showToast("🌙 Monthly I Claimed! +1,500 XP & +1,400"); saveAll(); }}
+                else if (mid === 'm2' && lvl >= 15 && acct.totalHarvests >= 60) {{ acct.monthlyClaimed.push('m2'); acct.xp += 2000; acct.currency += 1800; showToast("🌙 Monthly II Claimed! +2,000 XP & +1,800"); saveAll(); }}
+                else showToast("🔒 Monthly requirements not met yet!");
             }}
         }}
         const orbLayer = document.getElementById('orb-layer');
