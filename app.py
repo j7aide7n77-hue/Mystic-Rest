@@ -262,12 +262,14 @@ THEMES = {
         }
     }
 }
-top_l, top_mid, top_r = st.columns([1.3, 0.8, 1.4])
+top_l, top_mid, top_r = st.columns([1.3, 0.9, 1.3])
 with top_l:
     st.title("🌿 Mystic Rest")
 with top_mid:
     st.write("")
-    design_mode = st.toggle("🛠️ Design Mode", value=False, help="Toggle ON to edit backdrops, craft items, visit neighbors, and shop!")
+    design_mode = st.toggle("🛠️ Design Mode", value=False, help="Toggle ON to place items, craft, visit neighbors, and open your Field Guide!")
+    if not design_mode:
+        st.markdown("👉 **Tutorial Tip:** Toggle **Design Mode** ON here when prompted!")
 with top_r:
     active_theme_name = st.radio("World Profile (Separate Saves)", list(THEMES.keys()), horizontal=True)
 
@@ -327,15 +329,16 @@ if selected_item not in catalog_flat:
 active_size = catalog_flat[selected_item]["size"]
 
 if design_mode:
-    left_col, right_col = st.columns([1.3, 2.2])
+    left_col, right_col = st.columns([1.35, 2.15])
     with left_col:
-        tab_build, tab_shop, tab_craft, tab_npc = st.tabs(["🎨 Palette", "🏪 Shop", "⚒️ Craft & Trade", "🧑‍🌾 Neighbors"])
+        st.info("👇 **Tutorial Hand-Holder:**\n- **Step 2:** Pick **Decor** in **🎨 Palette**, select a **🟢 Green** item, then click the glowing circle on the ground!\n- **Step 4:** Click **🧑‍🌾 Neighbors** tab & press **👉 Help Pip**!")
+        tab_build, tab_shop, tab_craft, tab_npc, tab_guide = st.tabs(["🎨 Palette", "🏪 Shop", "⚒️ Craft", "🧑‍🌾 Neighbors", "📖 Guide"])
 
         with tab_build:
-            category = st.radio("Category", ["Flora", "Decor", "Wildlife"], horizontal=True)
+            category = st.radio("Category (👉 Pick Decor for Step 2!)", ["Flora", "Decor", "Wildlife"], horizontal=True)
             st.caption("🟢 **Unlocked / Crafted** • 🔴 **Locked (Buy in Shop)**")
 
-            with st.container(height=230):
+            with st.container(height=210):
                 for item_label, stats in theme["items"][category].items():
                     req_lvl = stats[1]
                     is_unlk = item_label in st.session_state[unlocked_state_key]
@@ -370,7 +373,7 @@ if design_mode:
             st.caption(f"Buy with **Level + {currency_label}**, or **Sell** unlocked blueprints back for **85% refund**!")
             shop_cat = st.selectbox("Shop Category", ["Flora", "Decor", "Wildlife"])
             lvl_filter = st.selectbox("Filter Tier", ["All Levels (1–100)", "Lvl 1–20", "Lvl 21–50", "Lvl 51–80", "Lvl 81–100"])
-            with st.container(height=320):
+            with st.container(height=300):
                 for item_label, stats in theme["items"][shop_cat].items():
                     req_lvl, cost, rate = stats[1], stats[2], stats[3]
                     if lvl_filter == "Lvl 1–20" and req_lvl > 20: continue
@@ -393,7 +396,7 @@ if design_mode:
 
         with tab_craft:
             st.markdown("**⚒️ Crafting Bench & Alchemy Elixirs**")
-            with st.container(height=210):
+            with st.container(height=190):
                 for idx, r in enumerate(CRAFT_RECIPES):
                     label_tag = f"+{r['rate']}/min" if r["type"] == "item" else "Instant Boost"
                     if st.button(f"🔨 {r['name']} ({label_tag}) — {r['c1']}x {r['m1']} + {r['c2']}x {r['m2']}", key=f"craft_{save_key}_{idx}", use_container_width=True):
@@ -404,17 +407,27 @@ if design_mode:
             for mat_name in ALL_MATERIALS:
                 if st.button(f"📦 Sell 1x {mat_name} (+25 {currency_label} • 2x if Hot Demand!)", key=f"mkt_{save_key}_{mat_name}", use_container_width=True):
                     st.session_state.action_cmd = f"sellmat|{mat_name}|{time.time()}"
-
         with tab_npc:
             st.markdown("**🧑‍🌾 Neighboring Lands (4 Helps/Day + Requests)**")
             for n in NEIGHBORS:
                 with st.expander(f"{n['name']} (Req Lvl {n['lvl']} • {n['land']})", expanded=(n["lvl"] == 1)):
-                    st.caption(f"Visit Reward: **+1 ❤️, +15 XP & +1x {n['gift']}** (4 helps/day) • Commission unlocks **{n['unlock_reward']}** at 5 ❤️!")
+                    st.caption(f"Visit Reward: **+1 ❤️, +15 XP & +1x {n['gift']}** (4 helps/day) • Unlocks **{n['unlock_reward']}** at 5 ❤️!")
                     b_help, b_req = st.columns(2)
-                    if b_help.button("🤝 Help Land (4/Day)", key=f"help_{save_key}_{n['id']}", use_container_width=True):
+                    help_label = "👉 🤝 Help Pip (Step 4!)" if n["id"] == "pip" else "🤝 Help Land (4/Day)"
+                    if b_help.button(help_label, key=f"help_{save_key}_{n['id']}", use_container_width=True):
                         st.session_state.action_cmd = f"npchelp|{n['id']}|{time.time()}"
                     if b_req.button(f"🎁 Fill ({n['req_qty']}x {n['req_mat']})", key=f"npcreq_{save_key}_{n['id']}", use_container_width=True):
                         st.session_state.action_cmd = f"npcreq|{n['id']}|{time.time()}"
+
+        with tab_guide:
+            st.markdown("### 📖 Sanctuary Field Guide")
+            total_items = sum(len(v) for v in theme["items"].values())
+            owned_count = len(st.session_state[unlocked_state_key])
+            st.progress(min(1.0, owned_count / total_items), text=f"Collection Progress: {owned_count} / {total_items} Discovered")
+            st.markdown("**🐾 Caretaker Tips:**")
+            st.write("- **Pet Wildlife:** Turn Design Mode OFF and click any animal to raise its **Bond Level** (+rate/min).")
+            st.write("- **1.5x Harmony:** Keep at least 1 **Flora**, 1 **Decor**, and 1 **Wildlife** placed at the same time.")
+            st.write("- **Weather Buffs:** 🌧️ Rain spawns 2x ✨ sparkles; 🌙 Starlight doubles Wildlife rates; ☀️ Sun boosts currency +20%.")
 else:
     right_col = st.container()
 with right_col:
@@ -436,18 +449,23 @@ with right_col:
         @keyframes flutter {{ 0%, 100% {{ transform: translate(-50%, -85%) translateY(0px) rotate(-4deg); }} 50% {{ transform: translate(-50%, -85%) translateY(-8px) rotate(4deg); }} }}
         @keyframes pulseGlow {{ 0%, 100% {{ transform: translate(-50%, -50%) scale(1); }} 50% {{ transform: translate(-50%, -50%) scale(1.25); }} }}
         @keyframes floatUp {{ 0% {{ opacity: 1; transform: translate(-50%, -50%) scale(1); }} 100% {{ opacity: 0; transform: translate(-50%, -140%) scale(1.3); }} }}
+        @keyframes bounceHand {{ 0%, 100% {{ transform: translateY(0px) scale(1); }} 50% {{ transform: translateY(-7px) scale(1.22); }} }}
+        @keyframes spotlightRing {{ 0%, 100% {{ box-shadow: 0 0 0 3px #f1c40f, 0 0 18px #f1c40f; }} 50% {{ box-shadow: 0 0 0 7px #ff9f43, 0 0 28px #ff9f43; }} }}
+        .tut-pointer {{ display: inline-block; font-size: 20px; animation: bounceHand 0.8s ease-in-out infinite; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); }}
+        .tut-highlight {{ animation: spotlightRing 1s ease-in-out infinite !important; border-radius: 10px; }}
+        .ground-guide {{ position: absolute; left: 50%; top: 68%; transform: translate(-50%, -50%); background: rgba(241, 196, 15, 0.34); border: 3px dashed #f1c40f; border-radius: 50%; width: 110px; height: 64px; display: none; align-items: center; justify-content: center; flex-direction: column; color: #fff9db; font-family: sans-serif; font-size: 12px; font-weight: bold; z-index: 9997; pointer-events: none; text-shadow: 0 1px 4px black; }}
         .sprite {{ position: absolute; transform: translate(-50%, -85%); cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0px 6px 4px rgba(0,0,0,0.4)); }}
         .wildlife {{ animation: flutter 2.8s ease-in-out infinite; cursor: pointer; }}
         .float-heart {{ position: absolute; pointer-events: none; font-size: 18px; z-index: 9999; animation: floatUp 1.1s ease-out forwards; }}
-        .harvest-orb {{ position: absolute; transform: translate(-50%, -50%); background: radial-gradient(circle, #fff9db 0%, #f1c40f 60%, transparent 100%); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; z-index: 9998; box-shadow: 0 0 12px #f1c40f; animation: pulseGlow 1.4s ease-in-out infinite; }}
-        .tut-bar {{ display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #b33939, #cd6133); color: #fff9db; padding: 8px 16px; border-radius: 12px; font-family: sans-serif; font-size: 13px; margin-bottom: 8px; }}
+        .harvest-orb {{ position: absolute; transform: translate(-50%, -50%); background: radial-gradient(circle, #fff9db 0%, #f1c40f 60%, transparent 100%); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; z-index: 9998; box-shadow: 0 0 14px #f1c40f; animation: pulseGlow 1.3s ease-in-out infinite; }}
+        .tut-bar {{ display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #b33939, #cd6133); color: #fff9db; padding: 10px 16px; border-radius: 12px; font-family: sans-serif; font-size: 13px; margin-bottom: 8px; border: 2px solid #f1c40f; }}
         .hud-bar {{ display: flex; justify-content: space-between; align-items: center; background: #1e272e; color: white; padding: 9px 16px; border-radius: 12px 12px 0 0; font-family: sans-serif; font-size: 14px; }}
         .bag-bar {{ background: #182026; color: #dfe6e9; padding: 6px 16px; font-family: sans-serif; font-size: 12px; border-top: 1px solid #2f3640; }}
         .story-bar {{ display: flex; justify-content: space-between; align-items: center; background: #2c2c54; color: #f7f1e3; padding: 8px 16px; font-family: sans-serif; font-size: 13px; border-top: 1px solid #40407a; }}
         .daily-bar {{ display: flex; gap: 8px; flex-wrap: wrap; background: #2f3640; color: #f5f6fa; padding: 8px 14px; border-radius: 0 0 12px 12px; font-family: sans-serif; font-size: 12px; margin-bottom: 10px; border-top: 1px solid #353b48; }}
         .d-card {{ flex: 1; min-width: 180px; background: #1e272e; padding: 6px 10px; border-radius: 8px; border: 1px solid #485460; display: flex; justify-content: space-between; align-items: center; }}
-        .claim-btn {{ background: #f1c40f; color: #1e272e; border: none; border-radius: 6px; padding: 4px 10px; font-weight: bold; cursor: pointer; font-size: 11px; }}
-        .tend-btn {{ background: #2ecc71; color: #1e272e; border: none; border-radius: 8px; padding: 4px 12px; font-weight: bold; cursor: pointer; }}
+        .claim-btn {{ background: #f1c40f; color: #1e272e; border: none; border-radius: 6px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 12px; }}
+        .tend-btn {{ background: #2ecc71; color: #1e272e; border: none; border-radius: 8px; padding: 5px 12px; font-weight: bold; cursor: pointer; position: relative; }}
         .xp-pill {{ background: #2ecc71; color: #1e272e; font-weight: bold; padding: 3px 10px; border-radius: 12px; }}
         .cur-pill {{ background: #3498db; color: white; font-weight: bold; padding: 3px 10px; border-radius: 12px; }}
         .harm-pill {{ background: #9b59b6; color: white; font-weight: bold; padding: 3px 8px; border-radius: 10px; font-size: 12px; margin-left: 6px; }}
@@ -456,17 +474,17 @@ with right_col:
 
     <div id="tut-bar" class="tut-bar" style="display:none;">
         <div id="tut-text">🎓 <b>Caretaker Guide:</b> Loading...</div>
-        <button id="tut-claim-btn" class="claim-btn" style="display:none;" onclick="claimTutorial()">🎁 Claim Boost!</button>
+        <button id="tut-claim-btn" class="claim-btn tut-highlight" style="display:none;" onclick="claimTutorial()">👆 Claim Boost!</button>
     </div>
 
     <div class="hud-bar">
         <div><span class="xp-pill" id="lvl-display">Level 1</span> <span id="xp-display" style="margin-left:8px;color:#d2dae2;">0 / 100 XP</span> <span class="harm-pill" id="harm-display">Harmony: 1.0x</span></div>
-        <div><button class="tend-btn" onclick="quickTend()">✨ Tend</button> <span class="cur-pill" id="cur-display" style="margin-left:8px;">50 {currency_label}</span> <span id="rate-display" style="margin-left:6px;font-size:12px;color:#808e9b;">(+0/min)</span></div>
+        <div><span id="tend-hand" class="tut-pointer" style="display:none;margin-right:4px;">👉</span><button id="tend-btn" class="tend-btn" onclick="quickTend()">✨ Tend</button> <span class="cur-pill" id="cur-display" style="margin-left:8px;">50 {currency_label}</span> <span id="rate-display" style="margin-left:6px;font-size:12px;color:#808e9b;">(+0/min)</span></div>
     </div>
     <div class="bag-bar" id="bag-display">🎒 <b>Harvest Bag:</b> Empty • <b>Hot Market (2x):</b> Loading...</div>
     <div class="story-bar">
         <div id="story-text">📖 <b>Story Quest:</b> Loading...</div>
-        <button id="claim-story-btn" class="claim-btn" style="display:none;" onclick="claimStory()">✨ Complete Chapter!</button>
+        <button id="claim-story-btn" class="claim-btn tut-highlight" style="display:none;" onclick="claimStory()">👆 Complete Chapter!</button>
     </div>
     <div class="daily-bar" id="daily-bar"></div>
 
@@ -476,6 +494,7 @@ with right_col:
         <div style="position:absolute;top:12px;left:16px;z-index:9999;background:rgba(0,0,0,0.58);color:white;padding:6px 14px;border-radius:20px;font-family:sans-serif;font-size:13px;pointer-events:none;">
             {plot_slot.split(':')[0]} • <b>{backdrop_name}</b> • {hud_hint}
         </div>
+        <div id="ground-guide" class="ground-guide"><span class="tut-pointer">👇</span>Click Here!</div>
         <div id="toast" class="toast"></div>
         <div id="sprite-layer" style="position:absolute;inset:0;"></div>
         <div id="orb-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
@@ -511,11 +530,11 @@ with right_col:
         }}
 
         const TUTORIAL_STEPS = [
-            {{ title: "Step 1/5 — Nurture Sanctuary", desc: "Click [✨ Tend] on the HUD bar to earn XP & currency.", xp: 45, rew: 30, check: (s, c) => s.totalTends >= 1 }},
-            {{ title: "Step 2/5 — 1.5x Harmony", desc: "Toggle [🛠️ Design Mode] ON and place a 🟢 Decor item so Flora + Decor + Wildlife are all active!", xp: 55, rew: 40, check: (s, c) => (c.Flora > 0 && c.Decor > 0 && c.Wildlife > 0) }},
-            {{ title: "Step 3/5 — Harvest Specific Materials", desc: "Click a glowing [✨] sparkle on your sanctuary to harvest its signature material!", xp: 55, rew: 40, check: (s, c) => s.totalHarvests >= 1 }},
-            {{ title: "Step 4/5 — Help a Neighbor", desc: "Open [🧑‍🌾 Neighbors] in Design Mode and help Pip's land!", xp: 75, rew: 55, check: (s, c) => s.totalNpcHelps >= 1 }},
-            {{ title: "Step 5/5 — Complete Chapter I", desc: "Complete Story Chapter I in the purple banner to graduate!", xp: 100, rew: 80, check: (s, c) => s.storyIdx >= 1 }}
+            {{ title: "Step 1/5 — Tend Your Sanctuary", desc: "Follow the 👉 pointing finger and click the glowing [✨ Tend] button!", xp: 45, rew: 30, check: (s, c) => s.totalTends >= 1 }},
+            {{ title: "Step 2/5 — Place a Decor Item (1.5x Harmony)", desc: isDesignMode ? "Pick [Decor] on the left, then click the glowing 👇 circle on the ground!" : "Toggle [🛠️ Design Mode] ON above to open your Palette!", xp: 55, rew: 40, check: (s, c) => (c.Flora > 0 && c.Decor > 0 && c.Wildlife > 0) }},
+            {{ title: "Step 3/5 — Harvest Magic Sparkles", desc: "Click the glowing [✨] sparkle orb (with the 👇 pointer) to gather materials!", xp: 55, rew: 40, check: (s, c) => s.totalHarvests >= 1 }},
+            {{ title: "Step 4/5 — Help a Neighbor", desc: isDesignMode ? "Click the [🧑‍🌾 Neighbors] tab on the left and press [👉 🤝 Help Pip]!" : "Toggle [🛠️ Design Mode] ON above and click the [🧑‍🌾 Neighbors] tab!", xp: 75, rew: 55, check: (s, c) => s.totalNpcHelps >= 1 }},
+            {{ title: "Step 5/5 — Complete Story Chapter I", desc: "Click [👆 Complete Chapter!] in the purple Story banner below to graduate!", xp: 100, rew: 80, check: (s, c) => s.storyIdx >= 1 }}
         ];
 
         const defaultAcct = {{ xp: 0, currency: 50, elixirUntil: 0, totalTends: 0, totalHarvests: 0, totalNpcHelps: 0, tutStep: 0, storyIdx: 0, bag: {{}}, npcHearts: {{}}, npcHelpsToday: {{}}, dailyDate: todayStr, dailyTends: 0, dailyHarvests: 0, dailyPlaced: 0, dailyClaimed: [], unlocked: {starter_unlocked_json} }};
@@ -598,12 +617,29 @@ with right_col:
             document.getElementById('bag-display').innerHTML = `🎒 <b>Harvest Bag:</b> ${{bagEntries.length ? bagEntries.join(' • ') : 'Click ✨ sparkles to gather materials!'}} &nbsp;|&nbsp; 📈 <b>2x Market Demand:</b> ${{hotMat}}`;
 
             const tutBar = document.getElementById('tut-bar');
+            const tendBtn = document.getElementById('tend-btn');
+            const tendHand = document.getElementById('tend-hand');
+            const groundGuide = document.getElementById('ground-guide');
+
+            tendBtn.classList.remove('tut-highlight');
+            tendHand.style.display = 'none';
+            groundGuide.style.display = 'none';
+
             if (acct.tutStep < TUTORIAL_STEPS.length) {{
                 const step = TUTORIAL_STEPS.at(acct.tutStep);
                 const done = step.check(acct, c);
                 tutBar.style.display = 'flex';
                 document.getElementById('tut-text').innerHTML = `🎓 <b>${{step.title}}:</b> ${{step.desc}} <i>(+${{step.xp}} XP & +${{step.rew}})</i>`;
                 document.getElementById('tut-claim-btn').style.display = done ? 'inline-block' : 'none';
+
+                if (!done) {{
+                    if (acct.tutStep === 0) {{
+                        tendBtn.classList.add('tut-highlight');
+                        tendHand.style.display = 'inline-block';
+                    }} else if (acct.tutStep === 1 && isDesignMode) {{
+                        groundGuide.style.display = 'flex';
+                    }}
+                }}
             }} else tutBar.style.display = 'none';
 
             const sText = document.getElementById('story-text');
@@ -741,30 +777,38 @@ with right_col:
             }}
         }}
         const orbLayer = document.getElementById('orb-layer');
-        const spawnInterval = (weatherCode === "rain") ? 3500 : 6000;
+        const spawnInterval = (weatherCode === "rain") ? 3000 : 5000;
+
+        function spawnHarvestOrb() {{
+            if (plotItems.length === 0 || orbLayer.children.length >= 5) return;
+            const pick = plotItems[Math.floor(Math.random() * plotItems.length)];
+            const cat = catalog[pick.label] ? catalog[pick.label].cat : "Flora";
+            const matDrop = getMatForItem(pick.label, cat);
+            const orb = document.createElement('div');
+            orb.className = 'harvest-orb';
+            const showHand = (acct.tutStep === 2 && acct.totalHarvests === 0);
+            orb.innerHTML = showHand ? '✨<span class="tut-pointer" style="position:absolute;top:-24px;">👇</span>' : '✨';
+            orb.style.left = pick.x + '%';
+            orb.style.top = Math.max(15, pick.y - 6) + '%';
+            orb.style.pointerEvents = 'auto';
+            orb.title = `Click to harvest ${{matDrop}}!`;
+            orb.addEventListener('pointerdown', (e) => {{
+                e.stopPropagation();
+                const bonus = Math.max(4, Math.round(4 * getHarmony()));
+                acct.xp += 8; acct.currency += bonus; acct.dailyHarvests += 1; acct.totalHarvests += 1;
+                acct.bag[matDrop] = (acct.bag[matDrop] || 0) + 1;
+                showToast(`✨ Harvested 1x ${{matDrop}} (+8 XP & +${{bonus}} ${{currencyName}})`);
+                orb.remove(); saveAll();
+            }});
+            orbLayer.appendChild(orb);
+        }}
+
+        setTimeout(spawnHarvestOrb, 1500);
         setInterval(() => {{
             const r = getPassiveRate();
             if (r > 0) {{ acct.currency += r / (weatherCode === "rain" ? 17 : 10); saveAll(); }}
-            if (plotItems.length > 0 && orbLayer.children.length < 5) {{
-                const pick = plotItems[Math.floor(Math.random() * plotItems.length)];
-                const cat = catalog[pick.label] ? catalog[pick.label].cat : "Flora";
-                const matDrop = getMatForItem(pick.label, cat);
-                const orb = document.createElement('div');
-                orb.className = 'harvest-orb'; orb.innerText = '✨';
-                orb.style.left = pick.x + '%'; orb.style.top = Math.max(15, pick.y - 6) + '%'; orb.style.pointerEvents = 'auto';
-                orb.title = `Click to harvest ${{matDrop}}!`;
-                orb.addEventListener('pointerdown', (e) => {{
-                    e.stopPropagation();
-                    const bonus = Math.max(4, Math.round(4 * getHarmony()));
-                    acct.xp += 8; acct.currency += bonus; acct.dailyHarvests += 1; acct.totalHarvests += 1;
-                    acct.bag[matDrop] = (acct.bag[matDrop] || 0) + 1;
-                    showToast(`✨ Harvested 1x ${{matDrop}} (+8 XP & +${{bonus}} ${{currencyName}})`);
-                    orb.remove(); saveAll();
-                }});
-                orbLayer.appendChild(orb);
-            }}
+            spawnHarvestOrb();
         }}, spawnInterval);
-
         const garden = document.getElementById('garden');
         const layer = document.getElementById('sprite-layer');
         let draggingIdx = null;
@@ -824,4 +868,4 @@ with right_col:
         updateHUD(); render();
     </script>
     '''
-    components.html(interactive_canvas, height=670)
+    components.html(interactive_canvas, height=675)
