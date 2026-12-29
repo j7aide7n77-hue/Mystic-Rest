@@ -594,6 +594,11 @@ with right_col:
         <div id="sprite-layer" style="position:absolute;inset:0;"></div>
         <div id="orb-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
     </div>
+    <script>
+        window.onerror = function(msg, url, line) {{
+            document.getElementById('story-text').innerHTML = "⚠️ JS Error (Line " + line + "): " + msg;
+        }};
+    </script>
         <script>
         const ACCOUNT_KEY = '{save_key}_account';
         const PLOT_KEY = '{plot_save_key}_layout';
@@ -1353,7 +1358,7 @@ with right_col:
                 layer.appendChild(el);
             }});
         }}
-        garden.addEventListener('pointerdown', (e) => {{
+      garden.addEventListener('pointerdown', (e) => {{
             if (!isDesignMode || draggingIdx !== null) return;
             const rect = garden.getBoundingClientRect();
             const nx = Math.max(3, Math.min(97, Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10));
