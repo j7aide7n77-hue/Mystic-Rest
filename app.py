@@ -127,18 +127,52 @@ THEMES = {
         "currency": "Dewdrops 💧",
         "backdrops": ["New England Autumn Woods", "Sunny Meadow", "Twilight Firefly Glade"],
         "items": {
-            "Flora": {"🌻 Sunflower":, "🌿 Lush Fern":, "🌹 Rose Bush":, "🎃 Autumn Pumpkin":, "🌳 Weeping Willow": [74, 4, 150, 10]},
-            "Props": {"🧱 Brick Pile":, "🪵 Picket Fence":, "🛁 Birdbath":, "🪑 Garden Bench":, "🏮 Stone Lantern": [38, 4, 140, 10]},
-            "Wildlife": {"🦋 Monarch Butterfly":, "🐸 Garden Frog":, "🐦 Songbird":, "✨ Firefly":}
+            "Flora": {
+                "🌻 Sunflower": (44, 1, 0, 2),
+                "🌿 Lush Fern": (36, 1, 0, 2),
+                "🌹 Rose Bush": (40, 2, 40, 4),
+                "🎃 Autumn Pumpkin": (30, 3, 80, 6),
+                "🌳 Weeping Willow": (74, 4, 150, 10)
+            },
+            "Props": {
+                "🧱 Brick Pile": (32, 1, 0, 2),
+                "🪵 Picket Fence": (38, 2, 35, 4),
+                "🛁 Birdbath": (42, 3, 75, 6),
+                "🪑 Garden Bench": (46, 3, 90, 7),
+                "🏮 Stone Lantern": (38, 4, 140, 10)
+            },
+            "Wildlife": {
+                "🦋 Monarch Butterfly": (26, 1, 0, 3),
+                "🐸 Garden Frog": (24, 2, 50, 5),
+                "🐦 Songbird": (26, 3, 95, 8),
+                "✨ Firefly": (22, 5, 200, 15)
+            }
         }
     },
     "🏰 Medieval Courtyard": {
         "currency": "Herbs 🌿",
         "backdrops": ["Castle Stone Cloister", "Misty Apothecary Clearing", "Moonlit Ruins"],
         "items": {
-            "Flora": {"🌱 Herb Spiral":, "🌾 Moonlit Wheat":, "🍄 Toadstool Ring":, "🥀 Thorny Briar":, "🌲 Ancient Oak": [76, 4, 160, 10]},
-            "Props": {"🛢️ Oak Barrel":, "🔥 Iron Brazier":, "⚒️ Blacksmith Anvil":, "🗿 Mossy Statue":, "⛲ Stone Well": [56, 5, 220, 15]},
-            "Wildlife": {"🦔 Hedgehog":, "🐦‍⬛ Black Raven":, "🐈‍⬛ Courtyard Cat":, "🔮 Forest Wisp":}
+            "Flora": {
+                "🌱 Herb Spiral": (42, 1, 0, 2),
+                "🌾 Moonlit Wheat": (38, 1, 0, 2),
+                "🍄 Toadstool Ring": (32, 2, 45, 4),
+                "🥀 Thorny Briar": (36, 3, 85, 6),
+                "🌲 Ancient Oak": (76, 4, 160, 10)
+            },
+            "Props": {
+                "🛢️ Oak Barrel": (34, 1, 0, 2),
+                "🔥 Iron Brazier": (40, 2, 55, 5),
+                "⚒️ Blacksmith Anvil": (38, 3, 90, 7),
+                "🗿 Mossy Statue": (50, 4, 135, 9),
+                "⛲ Stone Well": (56, 5, 220, 15)
+            },
+            "Wildlife": {
+                "🦔 Hedgehog": (24, 1, 0, 3),
+                "🐦‍⬛ Black Raven": (28, 2, 60, 5),
+                "🐈‍⬛ Courtyard Cat": (28, 3, 100, 8),
+                "🔮 Forest Wisp": (24, 5, 210, 15)
+            }
         }
     }
 }
