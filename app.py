@@ -1,3 +1,4 @@
+import time
 import json
 import streamlit as st
 import streamlit.components.v1 as components
@@ -219,14 +220,6 @@ THEMES = {
         }
     }
 }
-if "garden_items" not in st.session_state:
-    st.session_state.garden_items = [
-        {"label": "🌳 Weeping Willow", "emoji": "🌳", "size": 74, "x": 18, "y": 54, "anim": False},
-        {"label": "🏮 Stone Lantern", "emoji": "🏮", "size": 38, "x": 31, "y": 66, "anim": False},
-        {"label": "🌻 Sunflower", "emoji": "🌻", "size": 44, "x": 66, "y": 62, "anim": False},
-        {"label": "🦋 Monarch Butterfly", "emoji": "🦋", "size": 26, "x": 58, "y": 38, "anim": True},
-    ]
-
 top_l, top_r = st.columns([2, 1])
 with top_l:
     st.title("🌿 Mystic Rest")
@@ -249,25 +242,22 @@ with left_col:
     active_size = int(theme["items"][category][selected_item] * scale)
     is_wildlife = (category == "Wildlife")
 
+    if "action_cmd" not in st.session_state:
+        st.session_state.action_cmd = ""
+
     b1, b2 = st.columns(2)
     if b1.button("➕ Drop Center", use_container_width=True, type="primary"):
-        st.session_state.garden_items.append({
-            "label": selected_item, "emoji": active_emoji,
-            "size": active_size, "x": 50, "y": 68, "anim": is_wildlife
-        })
-        st.rerun()
+        st.session_state.action_cmd = f"drop_{time.time()}"
 
-    if b2.button("↩️ Undo Last", use_container_width=True) and st.session_state.garden_items:
-        st.session_state.garden_items.pop()
-        st.rerun()
+    if b2.button("↩️ Undo Last", use_container_width=True):
+        st.session_state.action_cmd = f"undo_{time.time()}"
 
     if st.button("🧹 Clear Sanctuary", use_container_width=True):
-        st.session_state.garden_items = []
-        st.rerun()
+        st.session_state.action_cmd = f"clear_{time.time()}"
 
 with right_col:
     bg_svg = BACKDROP_SVGS[backdrop_name]
-    items_json = json.dumps(st.session_state.garden_items)
+    cmd = st.session_state.action_cmd
 
     interactive_canvas = f'''
     <style>
@@ -299,12 +289,39 @@ with right_col:
     </div>
 
     <script>
+        const STORAGE_KEY = 'mystic_rest_items_v1';
+        const CMD_KEY = 'mystic_rest_last_cmd';
+        const defaultItems = [
+            {{ label: "🌳 Weeping Willow", emoji: "🌳", size: 74, x: 18, y: 54, anim: false }},
+            {{ label: "🏮 Stone Lantern", emoji: "🏮", size: 38, x: 31, y: 66, anim: false }},
+            {{ label: "🌻 Sunflower", emoji: "🌻", size: 44, x: 66, y: 62, anim: false }},
+            {{ label: "🦋 Monarch Butterfly", emoji: "🦋", size: 26, x: 58, y: 38, anim: true }}
+        ];
+
+        let saved = localStorage.getItem(STORAGE_KEY);
+        let items = saved ? JSON.parse(saved) : defaultItems;
+        const brush = {{ label: "{selected_item}", emoji: "{active_emoji}", size: {active_size}, anim: {str(is_wildlife).lower()} }};
+        const incomingCmd = "{cmd}";
+
+        function save() {{
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        }}
+
+        if (incomingCmd && localStorage.getItem(CMD_KEY) !== incomingCmd) {{
+            localStorage.setItem(CMD_KEY, incomingCmd);
+            if (incomingCmd.startsWith('drop_')) {{
+                items.push({{ label: brush.label, emoji: brush.emoji, size: brush.size, x: 50, y: 68, anim: brush.anim }});
+            }} else if (incomingCmd.startsWith('undo_')) {{
+                items.pop();
+            }} else if (incomingCmd.startsWith('clear_')) {{
+                items = [];
+            }}
+            save();
+        }}
+
         const garden = document.getElementById('garden');
         const layer = document.getElementById('sprite-layer');
-        let items = {items_json};
-        const brush = {{ label: "{selected_item}", emoji: "{active_emoji}", size: {active_size}, anim: {str(is_wildlife).lower()} }};
         let draggingIdx = null;
-        let moved = false;
 
         function render() {{
             layer.innerHTML = '';
@@ -321,13 +338,11 @@ with right_col:
                 el.addEventListener('pointerdown', (e) => {{
                     e.stopPropagation();
                     draggingIdx = idx;
-                    moved = false;
                     el.setPointerCapture(e.pointerId);
                 }});
 
                 el.addEventListener('pointermove', (e) => {{
                     if (draggingIdx !== idx) return;
-                    moved = true;
                     const rect = garden.getBoundingClientRect();
                     let nx = ((e.clientX - rect.left) / rect.width) * 100;
                     let ny = ((e.clientY - rect.top) / rect.height) * 100;
@@ -341,6 +356,7 @@ with right_col:
                 el.addEventListener('pointerup', (e) => {{
                     if (draggingIdx === idx) {{
                         draggingIdx = null;
+                        save();
                         render();
                     }}
                 }});
@@ -348,6 +364,7 @@ with right_col:
                 el.addEventListener('dblclick', (e) => {{
                     e.stopPropagation();
                     items.splice(idx, 1);
+                    save();
                     render();
                 }});
 
@@ -361,6 +378,7 @@ with right_col:
             const nx = Math.max(3, Math.min(97, Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10));
             const ny = Math.max(25, Math.min(95, Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10));
             items.push({{ label: brush.label, emoji: brush.emoji, size: brush.size, x: nx, y: ny, anim: brush.anim }});
+            save();
             render();
         }});
 
