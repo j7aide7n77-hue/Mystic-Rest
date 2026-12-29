@@ -1388,6 +1388,7 @@ with right_col:
                 el.style.top = it.y + '%';
                 el.style.fontSize = it.size + 'px';
                 el.style.zIndex = Math.round(it.y * 10);
+                el.style.cursor = isDesignMode ? 'grab' : (it.anim ? 'pointer' : 'default');
 
                 const itemMast = getItemMasteryLevel(it.label);
                 const cdSec = Math.round(getItemHarvestCooldownMs(it.label) / 1000);
@@ -1396,15 +1397,29 @@ with right_col:
                 }} else {{
                     el.title = `${{it.label}} • Species Mastery Lv.${{itemMast}} • Harvest Timer: ${{cdSec}}s`;
                 }}
+
                 el.addEventListener('pointerdown', (e) => {{
                     e.stopPropagation();
+                    if (!isDesignMode) {{
+                        if (it.anim) {{
+                            it.bond = Math.min(25, (it.bond || 0) + 1);
+                            grantSkillXp('bonding', 24);
+                            acct.currency += 3;
+                            playChime(659.25, 0.2);
+                            spawnHeart(it.x, it.y);
+                            showToast(`🐾 Petted ${{it.label}}! Bond Lvl ${{it.bond}} (+24 Bonding XP & +${{it.bond}}/min rate)`);
+                            saveAll();
+                            render();
+                        }}
+                        return;
+                    }}
                     draggingIdx = idx;
                     movedDuringDrag = false;
                     el.setPointerCapture(e.pointerId);
                 }});
 
                 el.addEventListener('pointermove', (e) => {{
-                    if (draggingIdx !== idx) return;
+                    if (!isDesignMode || draggingIdx !== idx) return;
                     movedDuringDrag = true;
                     const rect = garden.getBoundingClientRect();
                     it.x = Math.max(3, Math.min(97, Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10));
@@ -1413,17 +1428,11 @@ with right_col:
                     el.style.top = it.y + '%';
                     el.style.zIndex = Math.round(it.y * 10);
                 }});
+
                 el.addEventListener('pointerup', () => {{
+                    if (!isDesignMode) return;
                     if (draggingIdx === idx) {{
                         draggingIdx = null;
-                        if (!movedDuringDrag && !isDesignMode && it.anim) {{
-                            it.bond = Math.min(25, (it.bond || 0) + 1);
-                            grantSkillXp('bonding', 24);
-                            acct.currency += 3;
-                            playChime(659.25, 0.2);
-                            spawnHeart(it.x, it.y);
-                            showToast(`🐾 Petted ${{it.label}}! Bond Lvl ${{it.bond}} (+24 Bonding XP & +${{it.bond}}/min rate)`);
-                        }}
                         saveAll();
                         render();
                     }}
@@ -1442,6 +1451,7 @@ with right_col:
                 layer.appendChild(el);
             }});
         }}
+
       garden.addEventListener('pointerdown', (e) => {{
             if (!isDesignMode || draggingIdx !== null) return;
             const rect = garden.getBoundingClientRect();
