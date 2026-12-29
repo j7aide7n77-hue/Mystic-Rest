@@ -78,46 +78,53 @@ BACKDROP_SVGS = {
             <path d="M0,260 Q320,230 600,265 T800,245 L800,480 L0,480 Z" fill="#182026"/>
         </svg>'''
 }
-
 CRAFT_RECIPES = [
-    {"name": "🌟 Sun-Glass Prism", "cat": "Decor", "size": 46, "rate": 18, "m1": "🌻 Sunlit Pollen", "c1": 3, "m2": "🧱 Carved Stone", "c2": 2},
-    {"name": "🌿 Verdant Trellis", "cat": "Flora", "size": 52, "rate": 24, "m1": "🌿 Lush Frond", "c1": 4, "m2": "🦋 Silk Dust", "c2": 2},
-    {"name": "🔮 Arcane Ley-Stone", "cat": "Decor", "size": 56, "rate": 32, "m1": "🌱 Sage Leaf", "c1": 3, "m2": "🔥 Ember Ash", "c2": 3},
-    {"name": "🧚 Meadow Sprite", "cat": "Wildlife", "size": 34, "rate": 42, "m1": "🌻 Sunlit Pollen", "c1": 4, "m2": "🦋 Silk Dust", "c2": 4},
-    {"name": "⛲ Whispering Wellspring", "cat": "Decor", "size": 66, "rate": 58, "m1": "🧱 Carved Stone", "c1": 5, "m2": "🌾 Moonlit Grain", "c2": 4},
-    {"name": "🐉✨ Astral Familiar", "cat": "Wildlife", "size": 50, "rate": 85, "m1": "🔥 Ember Ash", "c1": 5, "m2": "🦔 Silver Quill", "c2": 5}
+    {"name": "🌟 Sun-Glass Prism", "type": "item", "cat": "Decor", "size": 46, "rate": 18, "m1": "🌻 Sunlit Pollen", "c1": 2, "m2": "🧱 Carved Stone", "c2": 2},
+    {"name": "🌿 Verdant Trellis", "type": "item", "cat": "Flora", "size": 52, "rate": 24, "m1": "🌿 Lush Frond", "c1": 3, "m2": "🦋 Silk Dust", "c2": 2},
+    {"name": "🧪 Harmony Elixir (2x Boost)", "type": "elixir", "cat": "Elixir", "size": 32, "rate": 0, "m1": "🌻 Sunlit Pollen", "c1": 2, "m2": "🌱 Sage Leaf", "c2": 2},
+    {"name": "🔮 Arcane Ley-Stone", "type": "item", "cat": "Decor", "size": 56, "rate": 35, "m1": "🌱 Sage Leaf", "c1": 3, "m2": "🔥 Ember Ash", "c2": 3},
+    {"name": "🧚 Meadow Sprite", "type": "item", "cat": "Wildlife", "size": 34, "rate": 44, "m1": "🌻 Sunlit Pollen", "c1": 4, "m2": "🦋 Silk Dust", "c2": 3},
+    {"name": "⚗️ Starlight Draught (+150 XP)", "type": "elixir", "cat": "Elixir", "size": 32, "rate": 0, "m1": "🌾 Moonlit Grain", "c1": 3, "m2": "🦔 Silver Quill", "c2": 2},
+    {"name": "⛲ Whispering Wellspring", "type": "item", "cat": "Decor", "size": 66, "rate": 62, "m1": "🧱 Carved Stone", "c1": 5, "m2": "🌾 Moonlit Grain", "c2": 4},
+    {"name": "🌸✨ Spirit Cherry Shrine", "type": "item", "cat": "Flora", "size": 76, "rate": 78, "m1": "🌿 Lush Frond", "c1": 5, "m2": "🌱 Sage Leaf", "c2": 4},
+    {"name": "🐉✨ Astral Familiar", "type": "item", "cat": "Wildlife", "size": 52, "rate": 95, "m1": "🔥 Ember Ash", "c1": 5, "m2": "🦔 Silver Quill", "c2": 5}
 ]
 
+ALL_MATERIALS = [
+    "🌻 Sunlit Pollen", "🌿 Lush Frond", "🧱 Carved Stone", "🦋 Silk Dust",
+    "🌱 Sage Leaf", "🌾 Moonlit Grain", "🔥 Ember Ash", "🦔 Silver Quill"
+]
 NEIGHBORS = [
-    {"id": "pip", "name": "🧑‍🌾 Pip the Seed-Gatherer", "lvl": 1, "land": "Sunlit Seedbed", "gift": "🌻 Sunlit Pollen", "req_mat": "🌿 Lush Frond", "req_qty": 2, "xp": 65, "rew": 55},
-    {"id": "rowan", "name": "👷 Rowan the Stonewright", "lvl": 8, "land": "Quarry Terrace", "gift": "🧱 Carved Stone", "req_mat": "🌻 Sunlit Pollen", "req_qty": 3, "xp": 140, "rew": 120},
-    {"id": "lyra", "name": "🧙‍♀️ Lyra the Apothecary", "lvl": 20, "land": "Misty Herb Hollow", "gift": "🌱 Sage Leaf", "req_mat": "🔥 Ember Ash", "req_qty": 4, "xp": 320, "rew": 280},
-    {"id": "eldrin", "name": "🧝 Eldrin the Beast-Tamer", "lvl": 40, "land": "Starlight Menagerie", "gift": "🦋 Silk Dust", "req_mat": "🦔 Silver Quill", "req_qty": 5, "xp": 750, "rew": 680}
+    {"id": "pip", "name": "🧑‍🌾 Pip the Seed-Gatherer", "lvl": 1, "land": "Sunlit Seedbed", "gift": "🌻 Sunlit Pollen", "req_mat": "🌿 Lush Frond", "req_qty": 2, "xp": 75, "rew": 60, "unlock_reward": "🌼 Daisy Cluster"},
+    {"id": "rowan", "name": "👷 Rowan the Stonewright", "lvl": 8, "land": "Quarry Terrace", "gift": "🧱 Carved Stone", "req_mat": "🌻 Sunlit Pollen", "req_qty": 3, "xp": 150, "rew": 130, "unlock_reward": "🪨 Zen Rock Stack"},
+    {"id": "lyra", "name": "🧙‍♀️ Lyra the Apothecary", "lvl": 18, "land": "Misty Herb Hollow", "gift": "🌱 Sage Leaf", "req_mat": "🔥 Ember Ash", "req_qty": 3, "xp": 320, "rew": 280, "unlock_reward": "🧪 Alchemy Table"},
+    {"id": "bram", "name": "👨‍🌾 Bram the Miller", "lvl": 30, "land": "Golden Windmill Ridge", "gift": "🌾 Moonlit Grain", "req_mat": "🧱 Carved Stone", "req_qty": 4, "xp": 540, "rew": 480, "unlock_reward": "🌾 Golden Rye"},
+    {"id": "eldrin", "name": "🧝 Eldrin the Beast-Tamer", "lvl": 45, "land": "Starlight Menagerie", "gift": "🦋 Silk Dust", "req_mat": "🦔 Silver Quill", "req_qty": 4, "xp": 850, "rew": 780, "unlock_reward": "🦊 Woodland Fox"},
+    {"id": "seraphina", "name": "👸 Seraphina the Astral Sage", "lvl": 65, "land": "Celestial Spire", "gift": "🔥 Ember Ash", "req_mat": "🌱 Sage Leaf", "req_qty": 5, "xp": 1400, "rew": 1300, "unlock_reward": "🪷 Starlight Lily"}
 ]
-
 STORY_BY_WORLD = {
     "🌿 Enchanted Garden": [
-        {"lvl": 1, "title": "Ch. I: Awaken the Spring", "story": "Balance starter Flora, Decor, and Wildlife to awaken 1.5x Harmony!", "req_item": "🌻 Sunflower", "flora": 2, "decor": 1, "wild": 1, "tends": 1, "xp": 120, "rew": 80},
-        {"lvl": 5, "title": "Ch. II: Whispers in the Canopy", "story": "Plant a Tulip Patch (Lvl 4) to welcome new critters.", "req_item": "🌷 Tulip Patch", "flora": 4, "decor": 2, "wild": 2, "tends": 3, "xp": 260, "rew": 180},
-        {"lvl": 15, "title": "Ch. III: The Songbird's Bath", "story": "Place a Birdbath (Lvl 10) and a Fairy Ring (Lvl 15).", "req_item": "🍄 Fairy Ring", "flora": 5, "decor": 4, "wild": 3, "tends": 6, "xp": 520, "rew": 400},
-        {"lvl": 30, "title": "Ch. IV: Lanternglow Blossom", "story": "Illuminate a Stone Lantern (Lvl 28) at twilight.", "req_item": "🏮 Stone Lantern", "flora": 7, "decor": 6, "wild": 5, "tends": 10, "xp": 950, "rew": 800},
-        {"lvl": 50, "title": "Ch. V: Willow & Fountain", "story": "Build a grand centerpiece with a Weeping Willow (Lvl 46).", "req_item": "🌳 Weeping Willow", "flora": 9, "decor": 8, "wild": 7, "tends": 15, "xp": 1600, "rew": 1450},
-        {"lvl": 75, "title": "Ch. VI: Sovereign of the Glade", "story": "Build a Sun Gazebo (Lvl 70) to welcome rare visitors.", "req_item": "🏛️ Sun Gazebo", "flora": 12, "decor": 10, "wild": 9, "tends": 22, "xp": 2500, "rew": 2600},
-        {"lvl": 100, "title": "Ch. VII: Golden Age of Mystic Rest", "story": "Crown your sanctuary with the Golden World Tree (Lvl 100)!", "req_item": "🌳✨ Golden World Tree", "flora": 15, "decor": 12, "wild": 12, "tends": 30, "xp": 5000, "rew": 5000}
+        {"lvl": 1, "title": "Ch. I: Awaken the Spring", "req_item": "🌻 Sunflower", "flora": 2, "decor": 1, "wild": 1, "tends": 1, "xp": 120, "rew": 80},
+        {"lvl": 5, "title": "Ch. II: Whispers in the Canopy", "req_item": "🌷 Tulip Patch", "flora": 4, "decor": 2, "wild": 2, "tends": 3, "xp": 260, "rew": 180},
+        {"lvl": 15, "title": "Ch. III: The Songbird's Bath", "req_item": "🍄 Fairy Ring", "flora": 5, "decor": 4, "wild": 3, "tends": 6, "xp": 520, "rew": 400},
+        {"lvl": 30, "title": "Ch. IV: Lanternglow Blossom", "req_item": "🏮 Stone Lantern", "flora": 7, "decor": 6, "wild": 5, "tends": 10, "xp": 950, "rew": 800},
+        {"lvl": 50, "title": "Ch. V: Willow & Fountain", "req_item": "🌳 Weeping Willow", "flora": 9, "decor": 8, "wild": 7, "tends": 15, "xp": 1600, "rew": 1450},
+        {"lvl": 75, "title": "Ch. VI: Sovereign of the Glade", "req_item": "🏛️ Sun Gazebo", "flora": 12, "decor": 10, "wild": 9, "tends": 22, "xp": 2500, "rew": 2600},
+        {"lvl": 100, "title": "Ch. VII: Golden Age of Mystic Rest", "req_item": "🌳✨ Golden World Tree", "flora": 15, "decor": 12, "wild": 12, "tends": 30, "xp": 5000, "rew": 5000}
     ],
     "🏰 Medieval Courtyard": [
-        {"lvl": 1, "title": "Ch. I: Rekindle the Hearth", "story": "Balance starter Flora, Decor, and Wildlife to awaken 1.5x Harmony!", "req_item": "🌱 Herb Spiral", "flora": 2, "decor": 1, "wild": 1, "tends": 1, "xp": 120, "rew": 80},
-        {"lvl": 5, "title": "Ch. II: Lavender & Torchlight", "story": "Plant Wild Lavender (Lvl 4) beside an Iron Brazier (Lvl 2).", "req_item": "🪻 Wild Lavender", "flora": 4, "decor": 2, "wild": 2, "tends": 3, "xp": 260, "rew": 180},
-        {"lvl": 15, "title": "Ch. III: Forge & Banner", "story": "Set up a Blacksmith Anvil (Lvl 10) and raise a Knight Banner (Lvl 15).", "req_item": "🛡️ Knight Banner", "flora": 5, "decor": 4, "wild": 3, "tends": 6, "xp": 520, "rew": 400},
-        {"lvl": 30, "title": "Ch. IV: The Mossy Sentinel", "story": "Carve a Mossy Statue (Lvl 28) beneath Whispering Pines.", "req_item": "🗿 Mossy Statue", "flora": 7, "decor": 6, "wild": 5, "tends": 10, "xp": 950, "rew": 800},
-        {"lvl": 50, "title": "Ch. V: Ancient Oak & Well", "story": "Restore the Stone Well (Lvl 46) in the courtyard.", "req_item": "⛲ Stone Well", "flora": 9, "decor": 8, "wild": 7, "tends": 15, "xp": 1600, "rew": 1450},
-        {"lvl": 75, "title": "Ch. VI: Unicorn's Obelisk", "story": "Raise a Runic Obelisk (Lvl 70) to attract a Silver Unicorn.", "req_item": "🔮 Runic Obelisk", "flora": 12, "decor": 10, "wild": 9, "tends": 22, "xp": 2500, "rew": 2600},
-        {"lvl": 100, "title": "Ch. VII: Sovereign of the Citadel", "story": "Raise the Arcane Citadel (Lvl 100) to complete the Golden Age!", "req_item": "👑 Arcane Citadel", "flora": 15, "decor": 12, "wild": 12, "tends": 30, "xp": 5000, "rew": 5000}
+        {"lvl": 1, "title": "Ch. I: Rekindle the Hearth", "req_item": "🌱 Herb Spiral", "flora": 2, "decor": 1, "wild": 1, "tends": 1, "xp": 120, "rew": 80},
+        {"lvl": 5, "title": "Ch. II: Lavender & Torchlight", "req_item": "🪻 Wild Lavender", "flora": 4, "decor": 2, "wild": 2, "tends": 3, "xp": 260, "rew": 180},
+        {"lvl": 15, "title": "Ch. III: Forge & Banner", "req_item": "🛡️ Knight Banner", "flora": 5, "decor": 4, "wild": 3, "tends": 6, "xp": 520, "rew": 400},
+        {"lvl": 30, "title": "Ch. IV: The Mossy Sentinel", "req_item": "🗿 Mossy Statue", "flora": 7, "decor": 6, "wild": 5, "tends": 10, "xp": 950, "rew": 800},
+        {"lvl": 50, "title": "Ch. V: Ancient Oak & Well", "req_item": "⛲ Stone Well", "flora": 9, "decor": 8, "wild": 7, "tends": 15, "xp": 1600, "rew": 1450},
+        {"lvl": 75, "title": "Ch. VI: Unicorn's Obelisk", "req_item": "🔮 Runic Obelisk", "flora": 12, "decor": 10, "wild": 9, "tends": 22, "xp": 2500, "rew": 2600},
+        {"lvl": 100, "title": "Ch. VII: Sovereign of the Citadel", "req_item": "👑 Arcane Citadel", "flora": 15, "decor": 12, "wild": 12, "tends": 30, "xp": 5000, "rew": 5000}
     ]
 }
 THEMES = {
     "🌿 Enchanted Garden": {
-        "save_key": "mystic_rest_v10_garden",
+        "save_key": "mystic_rest_v9_garden",
         "currency": "Dewdrops 💧",
         "starter_unlocked": ["🌻 Sunflower", "🌿 Lush Fern", "🧱 Brick Pile", "🦋 Monarch Butterfly"],
         "starter_items": [
@@ -186,7 +193,7 @@ THEMES = {
         }
     },
     "🏰 Medieval Courtyard": {
-        "save_key": "mystic_rest_v10_medieval",
+        "save_key": "mystic_rest_v9_medieval",
         "currency": "Herbs 🌿",
         "starter_unlocked": ["🌱 Herb Spiral", "🌾 Moonlit Wheat", "🛢️ Oak Barrel", "🦔 Hedgehog"],
         "starter_items": [
@@ -255,12 +262,12 @@ THEMES = {
         }
     }
 }
-top_l, top_mid, top_r = st.columns([1.4, 0.8, 1.3])
+top_l, top_mid, top_r = st.columns([1.3, 0.8, 1.4])
 with top_l:
     st.title("🌿 Mystic Rest")
 with top_mid:
     st.write("")
-    design_mode = st.toggle("🛠️ Design Mode", value=False, help="Toggle ON to edit backdrops, craft, visit neighbors, and shop!")
+    design_mode = st.toggle("🛠️ Design Mode", value=False, help="Toggle ON to edit backdrops, craft items, visit neighbors, and shop!")
 with top_r:
     active_theme_name = st.radio("World Profile (Separate Saves)", list(THEMES.keys()), horizontal=True)
 
@@ -269,10 +276,21 @@ currency_label = theme["currency"]
 save_key = theme["save_key"]
 world_stories = STORY_BY_WORLD[active_theme_name]
 
-bg_state_key = f"backdrop_{save_key}"
-if bg_state_key not in st.session_state or st.session_state[bg_state_key] not in theme["backdrops"]:
-    st.session_state[bg_state_key] = theme["backdrops"][0]
+ctrl1, ctrl2, ctrl3 = st.columns([1, 1, 1.2])
+with ctrl1:
+    plot_slot = st.selectbox("🏡 Sanctuary Plot Slot", ["Plot 1: Main Sanctuary", "Plot 2: Lakeside Retreat", "Plot 3: Secret Grove"])
+with ctrl2:
+    weather_mode = st.selectbox("🌦️ Ambient Weather", ["☀️ Sunlit Clear (+20% Currency)", "🌧️ Gentle Rain (+2x Sparkles)", "🌙 Starlight Glow (+2x Wildlife)"])
+with ctrl3:
+    bg_state_key = f"backdrop_{save_key}_{plot_slot}"
+    if bg_state_key not in st.session_state or st.session_state[bg_state_key] not in theme["backdrops"]:
+        st.session_state[bg_state_key] = theme["backdrops"][0]
+    st.session_state[bg_state_key] = st.selectbox(
+        "🖼️ Scenic Backdrop", theme["backdrops"],
+        index=theme["backdrops"].index(st.session_state[bg_state_key])
+    )
 
+plot_save_key = f"{save_key}_{plot_slot.split(':')[0].replace(' ', '_')}"
 unlocked_state_key = f"unlocked_{save_key}"
 if unlocked_state_key not in st.session_state:
     st.session_state[unlocked_state_key] = list(theme["starter_unlocked"])
@@ -291,11 +309,12 @@ for cat_name, cat_items in theme["items"].items():
         }
 
 for r in CRAFT_RECIPES:
-    catalog_flat[r["name"]] = {
-        "emoji": r["name"].split(" ")[0], "size": r["size"],
-        "req_lvl": 1, "cost": 0, "rate": r["rate"],
-        "cat": r["cat"], "anim": (r["cat"] == "Wildlife")
-    }
+    if r["type"] == "item":
+        catalog_flat[r["name"]] = {
+            "emoji": r["name"].split(" ")[0], "size": r["size"],
+            "req_lvl": 1, "cost": 0, "rate": r["rate"],
+            "cat": r["cat"], "anim": (r["cat"] == "Wildlife")
+        }
 
 if "action_cmd" not in st.session_state:
     st.session_state.action_cmd = ""
@@ -310,17 +329,13 @@ active_size = catalog_flat[selected_item]["size"]
 if design_mode:
     left_col, right_col = st.columns([1.3, 2.2])
     with left_col:
-        tab_build, tab_shop, tab_craft, tab_npc, tab_plots = st.tabs(["🎨 Palette", "🏪 Shop", "⚒️ Craft", "🧑‍🌾 NPCs", "📐 Plots & Share"])
+        tab_build, tab_shop, tab_craft, tab_npc = st.tabs(["🎨 Palette", "🏪 Shop", "⚒️ Craft & Trade", "🧑‍🌾 Neighbors"])
 
         with tab_build:
-            st.session_state[bg_state_key] = st.selectbox(
-                "Scenic Backdrop", theme["backdrops"],
-                index=theme["backdrops"].index(st.session_state[bg_state_key])
-            )
             category = st.radio("Category", ["Flora", "Decor", "Wildlife"], horizontal=True)
             st.caption("🟢 **Unlocked / Crafted** • 🔴 **Locked (Buy in Shop)**")
 
-            with st.container(height=210):
+            with st.container(height=230):
                 for item_label, stats in theme["items"][category].items():
                     req_lvl = stats[1]
                     is_unlk = item_label in st.session_state[unlocked_state_key]
@@ -331,7 +346,7 @@ if design_mode:
                         st.session_state[selected_state_key] = item_label
                         st.rerun()
                 for r in CRAFT_RECIPES:
-                    if r["cat"] == category and r["name"] in st.session_state[unlocked_state_key]:
+                    if r["type"] == "item" and r["cat"] == category and r["name"] in st.session_state[unlocked_state_key]:
                         prefix = "▶ " if (r["name"] == selected_item) else ""
                         if st.button(f"{prefix}🟢 :green[{r['name']} (Crafted)]", key=f"pick_{save_key}_{r['name']}", use_container_width=True):
                             st.session_state[selected_state_key] = r["name"]
@@ -350,101 +365,6 @@ if design_mode:
             if b3.button("↩️ Undo Last", use_container_width=True):
                 st.session_state.action_cmd = f"undo_{time.time()}"
             if b4.button("🧹 Clear Plot", use_container_width=True):
-                st.session_state.action_cmd = f"clear_{time.time()}"
-top_l, top_mid, top_r = st.columns([1.4, 0.8, 1.3])
-with top_l:
-    st.title("🌿 Mystic Rest")
-with top_mid:
-    st.write("")
-    design_mode = st.toggle("🛠️ Design Mode", value=False, help="Toggle ON to edit backdrops, craft items, visit neighbors, and shop!")
-with top_r:
-    active_theme_name = st.radio("World Profile (Separate Saves)", list(THEMES.keys()), horizontal=True)
-
-theme = THEMES[active_theme_name]
-currency_label = theme["currency"]
-save_key = theme["save_key"]
-world_stories = STORY_BY_WORLD[active_theme_name]
-
-bg_state_key = f"backdrop_{save_key}"
-if bg_state_key not in st.session_state or st.session_state[bg_state_key] not in theme["backdrops"]:
-    st.session_state[bg_state_key] = theme["backdrops"][0]
-
-unlocked_state_key = f"unlocked_{save_key}"
-if unlocked_state_key not in st.session_state:
-    st.session_state[unlocked_state_key] = list(theme["starter_unlocked"])
-
-selected_state_key = f"selected_{save_key}"
-if selected_state_key not in st.session_state:
-    st.session_state[selected_state_key] = list(theme["items"]["Flora"].keys())[0]
-catalog_flat = {}
-for cat_name, cat_items in theme["items"].items():
-    for item_label, stats in cat_items.items():
-        catalog_flat[item_label] = {
-            "emoji": item_label.split(" ")[0], "size": stats[0],
-            "req_lvl": stats[1], "cost": stats[2], "rate": stats[3],
-            "cat": cat_name, "anim": (cat_name == "Wildlife")
-        }
-
-for r in CRAFT_RECIPES:
-    catalog_flat[r["name"]] = {
-        "emoji": r["name"].split(" ")[0], "size": r["size"],
-        "req_lvl": 1, "cost": 0, "rate": r["rate"],
-        "cat": r["cat"], "anim": (r["cat"] == "Wildlife")
-    }
-
-if "action_cmd" not in st.session_state:
-    st.session_state.action_cmd = ""
-
-selected_item = st.session_state[selected_state_key]
-if selected_item not in catalog_flat:
-    selected_item = list(theme["items"]["Flora"].keys())[0]
-    st.session_state[selected_state_key] = selected_item
-
-active_size = catalog_flat[selected_item]["size"]
-
-if design_mode:
-    left_col, right_col = st.columns([1.3, 2.2])
-    with left_col:
-        tab_build, tab_shop, tab_craft, tab_npc = st.tabs(["🎨 Palette", "🏪 Shop", "⚒️ Craft & Trade", "🧑‍🌾 Neighbors"])
-
-        with tab_build:
-            st.session_state[bg_state_key] = st.selectbox(
-                "Scenic Backdrop", theme["backdrops"],
-                index=theme["backdrops"].index(st.session_state[bg_state_key])
-            )
-            category = st.radio("Category", ["Flora", "Decor", "Wildlife"], horizontal=True)
-            st.caption("🟢 **Unlocked / Crafted** • 🔴 **Locked (Buy in Shop)**")
-
-            with st.container(height=210):
-                for item_label, stats in theme["items"][category].items():
-                    req_lvl = stats[1]
-                    is_unlk = item_label in st.session_state[unlocked_state_key]
-                    color_tag = "green" if is_unlk else "red"
-                    dot = "🟢" if is_unlk else "🔴"
-                    prefix = "▶ " if (item_label == selected_item) else ""
-                    if st.button(f"{prefix}{dot} :{color_tag}[{item_label} (Lvl {req_lvl})]", key=f"pick_{save_key}_{item_label}", use_container_width=True):
-                        st.session_state[selected_state_key] = item_label
-                        st.rerun()
-                for r in CRAFT_RECIPES:
-                    if r["cat"] == category and r["name"] in st.session_state[unlocked_state_key]:
-                        prefix = "▶ " if (r["name"] == selected_item) else ""
-                        if st.button(f"{prefix}🟢 :green[{r['name']} (Crafted)]", key=f"pick_{save_key}_{r['name']}", use_container_width=True):
-                            st.session_state[selected_state_key] = r["name"]
-                            st.rerun()
-
-            scale = st.slider("Item Size", 0.6, 1.8, 1.0, 0.1)
-            active_size = int(catalog_flat[selected_item]["size"] * scale)
-
-            b1, b2 = st.columns(2)
-            if b1.button("➕ Drop Center", use_container_width=True, type="primary"):
-                st.session_state.action_cmd = f"drop_{time.time()}"
-            if b2.button("✨ Tend (+15 XP)", use_container_width=True):
-                st.session_state.action_cmd = f"tend_{time.time()}"
-
-            b3, b4 = st.columns(2)
-            if b3.button("↩️ Undo Last", use_container_width=True):
-                st.session_state.action_cmd = f"undo_{time.time()}"
-            if b4.button("🧹 Clear World", use_container_width=True):
                 st.session_state.action_cmd = f"clear_{time.time()}"
         with tab_shop:
             st.caption(f"Buy with **Level + {currency_label}**, or **Sell** unlocked blueprints back for **85% refund**!")
@@ -472,14 +392,16 @@ if design_mode:
                             st.session_state.action_cmd = f"sell|{item_label}|{time.time()}"
 
         with tab_craft:
-            st.markdown("**⚒️ Crafting Bench (Harvested Materials)**")
-            for idx, r in enumerate(CRAFT_RECIPES):
-                if st.button(f"🔨 Craft {r['name']} (+{r['rate']}/min) — Need {r['c1']}x {r['m1']} + {r['c2']}x {r['m2']}", key=f"craft_{save_key}_{idx}", use_container_width=True):
-                    if r["name"] not in st.session_state[unlocked_state_key]:
-                        st.session_state[unlocked_state_key].append(r["name"])
-                    st.session_state.action_cmd = f"craft|{idx}|{time.time()}"
+            st.markdown("**⚒️ Crafting Bench & Alchemy Elixirs**")
+            with st.container(height=210):
+                for idx, r in enumerate(CRAFT_RECIPES):
+                    label_tag = f"+{r['rate']}/min" if r["type"] == "item" else "Instant Boost"
+                    if st.button(f"🔨 {r['name']} ({label_tag}) — {r['c1']}x {r['m1']} + {r['c2']}x {r['m2']}", key=f"craft_{save_key}_{idx}", use_container_width=True):
+                        if r["type"] == "item" and r["name"] not in st.session_state[unlocked_state_key]:
+                            st.session_state[unlocked_state_key].append(r["name"])
+                        st.session_state.action_cmd = f"craft|{idx}|{time.time()}"
             st.markdown("**⚖️ Trade Market (Sell Harvested Goods)**")
-            for mat_name in ["🌻 Sunlit Pollen", "🌿 Lush Frond", "🧱 Carved Stone", "🦋 Silk Dust", "🌱 Sage Leaf", "🌾 Moonlit Grain", "🔥 Ember Ash", "🦔 Silver Quill"]:
+            for mat_name in ALL_MATERIALS:
                 if st.button(f"📦 Sell 1x {mat_name} (+25 {currency_label} • 2x if Hot Demand!)", key=f"mkt_{save_key}_{mat_name}", use_container_width=True):
                     st.session_state.action_cmd = f"sellmat|{mat_name}|{time.time()}"
 
@@ -487,11 +409,11 @@ if design_mode:
             st.markdown("**🧑‍🌾 Neighboring Lands (4 Helps/Day + Requests)**")
             for n in NEIGHBORS:
                 with st.expander(f"{n['name']} (Req Lvl {n['lvl']} • {n['land']})", expanded=(n["lvl"] == 1)):
-                    st.caption(f"Daily Visit Reward: **+1 ❤️ Heart, +12 XP & +1x {n['gift']}** (Max 4 helps/day)")
+                    st.caption(f"Visit Reward: **+1 ❤️, +15 XP & +1x {n['gift']}** (4 helps/day) • Commission unlocks **{n['unlock_reward']}** at 5 ❤️!")
                     b_help, b_req = st.columns(2)
                     if b_help.button("🤝 Help Land (4/Day)", key=f"help_{save_key}_{n['id']}", use_container_width=True):
                         st.session_state.action_cmd = f"npchelp|{n['id']}|{time.time()}"
-                    if b_req.button(f"🎁 Fill Request ({n['req_qty']}x {n['req_mat']})", key=f"npcreq_{save_key}_{n['id']}", use_container_width=True):
+                    if b_req.button(f"🎁 Fill ({n['req_qty']}x {n['req_mat']})", key=f"npcreq_{save_key}_{n['id']}", use_container_width=True):
                         st.session_state.action_cmd = f"npcreq|{n['id']}|{time.time()}"
 else:
     right_col = st.container()
@@ -506,14 +428,17 @@ with right_col:
     starter_unlocked_json = json.dumps(theme["starter_unlocked"])
     starter_items_json = json.dumps(theme["starter_items"])
     is_design_js = "true" if design_mode else "false"
-    hud_hint = f"Active: <b>{selected_item}</b> (Click ground to place • Drag to move)" if design_mode else "<b>Sanctuary View</b> (Click ✨ sparkles to harvest materials • Toggle <b>🛠️ Design Mode</b> to craft/visit)"
+    weather_code = "rain" if "Rain" in weather_mode else ("star" if "Starlight" in weather_mode else "sun")
+    hud_hint = f"Active: <b>{selected_item}</b> (Click ground to place • Drag to move)" if design_mode else "<b>Sanctuary View</b> (Click ✨ sparkles to harvest • Click 🐾 wildlife to pet & bond!)"
 
     interactive_canvas = f'''
     <style>
         @keyframes flutter {{ 0%, 100% {{ transform: translate(-50%, -85%) translateY(0px) rotate(-4deg); }} 50% {{ transform: translate(-50%, -85%) translateY(-8px) rotate(4deg); }} }}
         @keyframes pulseGlow {{ 0%, 100% {{ transform: translate(-50%, -50%) scale(1); }} 50% {{ transform: translate(-50%, -50%) scale(1.25); }} }}
+        @keyframes floatUp {{ 0% {{ opacity: 1; transform: translate(-50%, -50%) scale(1); }} 100% {{ opacity: 0; transform: translate(-50%, -140%) scale(1.3); }} }}
         .sprite {{ position: absolute; transform: translate(-50%, -85%); cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0px 6px 4px rgba(0,0,0,0.4)); }}
-        .wildlife {{ animation: flutter 2.8s ease-in-out infinite; }}
+        .wildlife {{ animation: flutter 2.8s ease-in-out infinite; cursor: pointer; }}
+        .float-heart {{ position: absolute; pointer-events: none; font-size: 18px; z-index: 9999; animation: floatUp 1.1s ease-out forwards; }}
         .harvest-orb {{ position: absolute; transform: translate(-50%, -50%); background: radial-gradient(circle, #fff9db 0%, #f1c40f 60%, transparent 100%); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; z-index: 9998; box-shadow: 0 0 12px #f1c40f; animation: pulseGlow 1.4s ease-in-out infinite; }}
         .tut-bar {{ display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #b33939, #cd6133); color: #fff9db; padding: 8px 16px; border-radius: 12px; font-family: sans-serif; font-size: 13px; margin-bottom: 8px; }}
         .hud-bar {{ display: flex; justify-content: space-between; align-items: center; background: #1e272e; color: white; padding: 9px 16px; border-radius: 12px 12px 0 0; font-family: sans-serif; font-size: 14px; }}
@@ -547,15 +472,17 @@ with right_col:
 
     <div id="garden" style="position:relative;width:100%;height:440px;border-radius:16px;border:3px solid #2f3640;overflow:hidden;cursor:{'crosshair' if design_mode else 'default'};">
         {bg_svg}
-        <div style="position:absolute;top:12px;left:16px;z-index:9999;background:rgba(0,0,0,0.55);color:white;padding:6px 14px;border-radius:20px;font-family:sans-serif;font-size:13px;pointer-events:none;">
-            {active_theme_name} • <b>{backdrop_name}</b> • {hud_hint}
+        <div style="position:absolute;inset:0;pointer-events:none;background:{'rgba(41,128,185,0.16)' if weather_code=='rain' else ('rgba(15,12,41,0.24)' if weather_code=='star' else 'transparent')};"></div>
+        <div style="position:absolute;top:12px;left:16px;z-index:9999;background:rgba(0,0,0,0.58);color:white;padding:6px 14px;border-radius:20px;font-family:sans-serif;font-size:13px;pointer-events:none;">
+            {plot_slot.split(':')[0]} • <b>{backdrop_name}</b> • {hud_hint}
         </div>
         <div id="toast" class="toast"></div>
         <div id="sprite-layer" style="position:absolute;inset:0;"></div>
         <div id="orb-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
     </div>
     <script>
-        const SAVE_KEY = '{save_key}';
+        const ACCOUNT_KEY = '{save_key}_account';
+        const PLOT_KEY = '{plot_save_key}_layout';
         const CMD_KEY = '{save_key}_last_cmd';
         const catalog = {catalog_json};
         const storyChapters = {story_json};
@@ -566,6 +493,7 @@ with right_col:
         const currencyName = "{currency_label}";
         const incomingCmd = "{cmd}";
         const isDesignMode = {is_design_js};
+        const weatherCode = "{weather_code}";
         const todayStr = new Date().toDateString();
 
         const ALL_MATS = ["🌻 Sunlit Pollen", "🌿 Lush Frond", "🧱 Carved Stone", "🦋 Silk Dust", "🌱 Sage Leaf", "🌾 Moonlit Grain", "🔥 Ember Ash", "🦔 Silver Quill"];
@@ -590,74 +518,89 @@ with right_col:
             {{ title: "Step 5/5 — Complete Chapter I", desc: "Complete Story Chapter I in the purple banner to graduate!", xp: 100, rew: 80, check: (s, c) => s.storyIdx >= 1 }}
         ];
 
-        const defaultState = {{ xp: 0, currency: 50, totalTends: 0, totalHarvests: 0, totalNpcHelps: 0, tutStep: 0, storyIdx: 0, bag: {{}}, npcHearts: {{}}, npcHelpsToday: {{}}, dailyDate: todayStr, dailyTends: 0, dailyHarvests: 0, dailyPlaced: 0, dailyClaimed: [], unlocked: {starter_unlocked_json}, items: {starter_items_json} }};
-        let raw = localStorage.getItem(SAVE_KEY);
-        let state = raw ? JSON.parse(raw) : defaultState;
-        if (!state.bag) state.bag = {{}};
-        if (!state.npcHearts) state.npcHearts = {{}};
-        if (!state.npcHelpsToday) state.npcHelpsToday = {{}};
-        if (state.totalNpcHelps === undefined) state.totalNpcHelps = 0;
-        if (state.dailyDate !== todayStr) {{ state.dailyDate = todayStr; state.dailyTends = 0; state.dailyHarvests = 0; state.dailyPlaced = 0; state.dailyClaimed = []; state.npcHelpsToday = {{}}; }}
+        const defaultAcct = {{ xp: 0, currency: 50, elixirUntil: 0, totalTends: 0, totalHarvests: 0, totalNpcHelps: 0, tutStep: 0, storyIdx: 0, bag: {{}}, npcHearts: {{}}, npcHelpsToday: {{}}, dailyDate: todayStr, dailyTends: 0, dailyHarvests: 0, dailyPlaced: 0, dailyClaimed: [], unlocked: {starter_unlocked_json} }};
+        let rawAcct = localStorage.getItem(ACCOUNT_KEY);
+        let acct = rawAcct ? JSON.parse(rawAcct) : defaultAcct;
+        if (!acct.bag) acct.bag = {{}};
+        if (!acct.npcHearts) acct.npcHearts = {{}};
+        if (!acct.npcHelpsToday) acct.npcHelpsToday = {{}};
+        if (acct.elixirUntil === undefined) acct.elixirUntil = 0;
+        if (acct.totalNpcHelps === undefined) acct.totalNpcHelps = 0;
+        if (acct.dailyDate !== todayStr) {{ acct.dailyDate = todayStr; acct.dailyTends = 0; acct.dailyHarvests = 0; acct.dailyPlaced = 0; acct.dailyClaimed = []; acct.npcHelpsToday = {{}}; }}
+
+        let rawPlot = localStorage.getItem(PLOT_KEY);
+        let plotItems = rawPlot ? JSON.parse(rawPlot) : (PLOT_KEY.includes("Plot_1") ? {starter_items_json} : []);
         function getLevel(xp) {{ return Math.min(100, Math.floor(xp / 100) + 1); }}
         function getCounts() {{
             let c = {{ Flora: 0, Decor: 0, Wildlife: 0 }};
-            state.items.forEach(it => {{ if (catalog[it.label]) c[catalog[it.label].cat]++; }});
+            plotItems.forEach(it => {{ if (catalog[it.label]) c[catalog[it.label].cat]++; }});
             return c;
         }}
         function getHarmony() {{ const c = getCounts(); return (c.Flora > 0 && c.Decor > 0 && c.Wildlife > 0) ? 1.5 : 1.0; }}
         function getPassiveRate() {{
-            const base = state.items.reduce((acc, it) => acc + (catalog[it.label] ? catalog[it.label].rate : 2), 0);
-            return Math.round(base * getHarmony());
+            let base = 0;
+            plotItems.forEach(it => {{
+                const info = catalog[it.label];
+                if (!info) return;
+                let itemRate = info.rate + (it.bond || 0);
+                if (weatherCode === "star" && info.cat === "Wildlife") itemRate *= 2;
+                base += itemRate;
+            }});
+            let mult = getHarmony();
+            if (weatherCode === "sun") mult *= 1.2;
+            if (Date.now() < acct.elixirUntil) mult *= 2.0;
+            return Math.round(base * mult);
         }}
         function showToast(msg) {{ const t = document.getElementById('toast'); t.innerText = msg; t.style.opacity = '1'; setTimeout(() => {{ t.style.opacity = '0'; }}, 2900); }}
 
         window.claimTutorial = function() {{
-            if (state.tutStep >= TUTORIAL_STEPS.length) return;
-            const step = TUTORIAL_STEPS.at(state.tutStep);
-            state.xp += step.xp; state.currency += step.rew; state.tutStep += 1;
+            if (acct.tutStep >= TUTORIAL_STEPS.length) return;
+            const step = TUTORIAL_STEPS.at(acct.tutStep);
+            acct.xp += step.xp; acct.currency += step.rew; acct.tutStep += 1;
             showToast("🎓 Tutorial Boost! +" + step.xp + " XP & +" + step.rew + " " + currencyName);
-            saveState();
+            saveAll();
         }};
 
         function getDailies(lvl) {{
             return [
-                {{ id: "t1", tier: "Tier I Daily (Lvl 1+)", desc: "Tend 2x (" + Math.min(2, state.dailyTends) + "/2)", done: state.dailyTends >= 2, req: 1, xp: 40, rew: 35 }},
-                {{ id: "t2", tier: "Tier II Daily (Lvl 10+)", desc: "Harvest 3 ✨ (" + Math.min(3, state.dailyHarvests) + "/3)", done: state.dailyHarvests >= 3 && lvl >= 10, req: 10, xp: 110, rew: 95 }},
-                {{ id: "t3", tier: "Tier III Daily (Lvl 25+)", desc: "Place 4 items (" + Math.min(4, state.dailyPlaced) + "/4)", done: state.dailyPlaced >= 4 && lvl >= 25, req: 25, xp: 250, rew: 220 }}
+                {{ id: "t1", tier: "Tier I Daily (Lvl 1+)", desc: "Tend 2x (" + Math.min(2, acct.dailyTends) + "/2)", done: acct.dailyTends >= 2, req: 1, xp: 40, rew: 35 }},
+                {{ id: "t2", tier: "Tier II Daily (Lvl 10+)", desc: "Harvest 3 ✨ (" + Math.min(3, acct.dailyHarvests) + "/3)", done: acct.dailyHarvests >= 3 && lvl >= 10, req: 10, xp: 110, rew: 95 }},
+                {{ id: "t3", tier: "Tier III Daily (Lvl 25+)", desc: "Place 4 items (" + Math.min(4, acct.dailyPlaced) + "/4)", done: acct.dailyPlaced >= 4 && lvl >= 25, req: 25, xp: 250, rew: 220 }}
             ];
         }}
 
         window.claimDaily = function(id, xp, rew) {{
-            if (state.dailyClaimed.includes(id)) return;
-            state.dailyClaimed.push(id); state.xp += xp; state.currency += rew;
+            if (acct.dailyClaimed.includes(id)) return;
+            acct.dailyClaimed.push(id); acct.xp += xp; acct.currency += rew;
             showToast("📅 Daily Complete! +" + xp + " XP & +" + rew + " " + currencyName);
-            saveState();
+            saveAll();
         }};
 
         window.claimStory = function() {{
-            if (state.storyIdx >= storyChapters.length) return;
-            const ch = storyChapters.at(state.storyIdx);
-            state.xp += ch.xp; state.currency += ch.rew; state.storyIdx += 1;
+            if (acct.storyIdx >= storyChapters.length) return;
+            const ch = storyChapters.at(acct.storyIdx);
+            acct.xp += ch.xp; acct.currency += ch.rew; acct.storyIdx += 1;
             showToast("📖 " + ch.title + " Complete! +" + ch.xp + " XP & +" + ch.rew + " " + currencyName);
-            saveState();
+            saveAll();
         }};
 
         function updateHUD() {{
-            const lvl = getLevel(state.xp);
+            const lvl = getLevel(acct.xp);
             const c = getCounts();
+            const elixirTag = (Date.now() < acct.elixirUntil) ? " • 🧪 2x ELIXIR ACTIVE!" : "";
             document.getElementById('lvl-display').innerText = 'Level ' + lvl + (lvl === 100 ? ' (MAX)' : '');
-            document.getElementById('xp-display').innerText = state.xp + ' / ' + (lvl * 100) + ' XP';
-            document.getElementById('harm-display').innerText = 'Harmony: ' + getHarmony().toFixed(1) + 'x';
-            document.getElementById('cur-display').innerText = Math.floor(state.currency).toLocaleString() + ' ' + currencyName;
+            document.getElementById('xp-display').innerText = acct.xp + ' / ' + (lvl * 100) + ' XP';
+            document.getElementById('harm-display').innerText = 'Harmony: ' + getHarmony().toFixed(1) + 'x' + elixirTag;
+            document.getElementById('cur-display').innerText = Math.floor(acct.currency).toLocaleString() + ' ' + currencyName;
             document.getElementById('rate-display').innerText = '(+' + getPassiveRate() + '/min)';
 
-            const bagEntries = Object.entries(state.bag).filter(([k, v]) => v > 0).map(([k, v]) => `${{k}}: <b>${{v}}</b>`);
+            const bagEntries = Object.entries(acct.bag).filter(([k, v]) => v > 0).map(([k, v]) => `${{k}}: <b>${{v}}</b>`);
             document.getElementById('bag-display').innerHTML = `🎒 <b>Harvest Bag:</b> ${{bagEntries.length ? bagEntries.join(' • ') : 'Click ✨ sparkles to gather materials!'}} &nbsp;|&nbsp; 📈 <b>2x Market Demand:</b> ${{hotMat}}`;
 
             const tutBar = document.getElementById('tut-bar');
-            if (state.tutStep < TUTORIAL_STEPS.length) {{
-                const step = TUTORIAL_STEPS.at(state.tutStep);
-                const done = step.check(state, c);
+            if (acct.tutStep < TUTORIAL_STEPS.length) {{
+                const step = TUTORIAL_STEPS.at(acct.tutStep);
+                const done = step.check(acct, c);
                 tutBar.style.display = 'flex';
                 document.getElementById('tut-text').innerHTML = `🎓 <b>${{step.title}}:</b> ${{step.desc}} <i>(+${{step.xp}} XP & +${{step.rew}})</i>`;
                 document.getElementById('tut-claim-btn').style.display = done ? 'inline-block' : 'none';
@@ -665,130 +608,145 @@ with right_col:
 
             const sText = document.getElementById('story-text');
             const sBtn = document.getElementById('claim-story-btn');
-            if (state.storyIdx >= storyChapters.length) {{
+            if (acct.storyIdx >= storyChapters.length) {{
                 sText.innerHTML = "👑 <b>All Story Chapters Complete!</b> Your sanctuary shines in the Golden Age of Mystic Rest.";
                 sBtn.style.display = 'none';
             }} else {{
-                const ch = storyChapters.at(state.storyIdx);
-                const hasReqItem = state.items.some(it => it.label === ch.req_item);
-                const ready = (lvl >= ch.lvl && hasReqItem && c.Flora >= ch.flora && c.Decor >= ch.decor && c.Wildlife >= ch.wild && state.totalTends >= ch.tends);
+                const ch = storyChapters.at(acct.storyIdx);
+                const hasReqItem = plotItems.some(it => it.label === ch.req_item);
+                const ready = (lvl >= ch.lvl && hasReqItem && c.Flora >= ch.flora && c.Decor >= ch.decor && c.Wildlife >= ch.wild && acct.totalTends >= ch.tends);
                 const itemTag = hasReqItem ? `✅ ${{ch.req_item}}` : `❌ ${{ch.req_item}}`;
-                sText.innerHTML = `📖 <b>${{ch.title}}</b> (Lvl ${{ch.lvl}}): ${{itemTag}} • Flora ${{c.Flora}}/${{ch.flora}} • Decor ${{c.Decor}}/${{ch.decor}} • Wild ${{c.Wildlife}}/${{ch.wild}} • Tends ${{state.totalTends}}/${{ch.tends}} → <i>+${{ch.xp}} XP & +${{ch.rew}}</i>`;
+                sText.innerHTML = `📖 <b>${{ch.title}}</b> (Lvl ${{ch.lvl}}): ${{itemTag}} • Flora ${{c.Flora}}/${{ch.flora}} • Decor ${{c.Decor}}/${{ch.decor}} • Wild ${{c.Wildlife}}/${{ch.wild}} • Tends ${{acct.totalTends}}/${{ch.tends}} → <i>+${{ch.xp}} XP & +${{ch.rew}}</i>`;
                 sBtn.style.display = ready ? 'inline-block' : 'none';
             }}
 
             const dBar = document.getElementById('daily-bar');
             dBar.innerHTML = '';
             getDailies(lvl).forEach(d => {{
-                const claimed = state.dailyClaimed.includes(d.id);
+                const claimed = acct.dailyClaimed.includes(d.id);
                 let statusHtml = claimed ? '<span style="color:#2ecc71;font-weight:bold;">✅ Done</span>' : (lvl < d.req ? '<span style="color:#808e9b;">🔒 Lvl ' + d.req + '</span>' : (d.done ? `<button class="claim-btn" onclick="claimDaily('${{d.id}}',${{d.xp}},${{d.rew}})">+${{d.xp}}XP / +${{d.rew}}</button>` : `<span>${{d.desc}}</span>`));
                 dBar.innerHTML += `<div class="d-card"><div><b>${{d.tier}}</b><br><span style="color:#d2dae2;">${{d.desc}}</span></div><div>${{statusHtml}}</div></div>`;
             }});
         }}
         window.quickTend = function() {{
             const b = Math.max(6, Math.floor(getPassiveRate() / 2));
-            state.xp += 15; state.currency += b; state.dailyTends += 1; state.totalTends += 1;
+            acct.xp += 15; acct.currency += b; acct.dailyTends += 1; acct.totalTends += 1;
             showToast('✨ Tended! +15 XP & +' + b + ' ' + currencyName);
-            saveState();
+            saveAll();
         }};
 
-        function saveState() {{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); updateHUD(); }}
+        function saveAll() {{
+            localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acct));
+            localStorage.setItem(PLOT_KEY, JSON.stringify(plotItems));
+            updateHUD();
+        }}
 
         function tryPlaceItem(x, y) {{
             if (!isDesignMode) return;
             const info = catalog[activeLabel];
-            if (!state.unlocked.includes(activeLabel)) {{ showToast('🔒 Locked! Buy or Craft ' + activeLabel + ' first!'); return; }}
-            state.items.push({{ label: activeLabel, emoji: info.emoji, size: activeSize, x: x, y: y, anim: info.anim }});
-            state.xp += 10; state.currency += 2; state.dailyPlaced += 1;
-            saveState(); render();
+            if (!acct.unlocked.includes(activeLabel)) {{ showToast('🔒 Locked! Buy or Craft ' + activeLabel + ' first!'); return; }}
+            plotItems.push({{ label: activeLabel, emoji: info.emoji, size: activeSize, x: x, y: y, anim: info.anim, bond: 0 }});
+            acct.xp += 10; acct.currency += 2; acct.dailyPlaced += 1;
+            saveAll(); render();
         }}
 
         if (incomingCmd && localStorage.getItem(CMD_KEY) !== incomingCmd) {{
             localStorage.setItem(CMD_KEY, incomingCmd);
             const parts = incomingCmd.split('|');
-            const lvl = getLevel(state.xp);
+            const lvl = getLevel(acct.xp);
             if (incomingCmd.startsWith('drop_')) tryPlaceItem(50, 68);
             else if (incomingCmd.startsWith('tend_')) window.quickTend();
-            else if (incomingCmd.startsWith('undo_')) {{ state.items.pop(); saveState(); }}
-            else if (incomingCmd.startsWith('clear_')) {{ state.items = []; saveState(); }}
+            else if (incomingCmd.startsWith('undo_')) {{ plotItems.pop(); saveAll(); }}
+            else if (incomingCmd.startsWith('clear_')) {{ plotItems = []; saveAll(); }}
             else if (incomingCmd.startsWith('buy|')) {{
                 const buyLabel = parts.at(1);
                 const info = catalog[buyLabel];
-                if (state.unlocked.includes(buyLabel)) showToast('✅ Already owned ' + buyLabel + '!');
+                if (acct.unlocked.includes(buyLabel)) showToast('✅ Already owned ' + buyLabel + '!');
                 else if (lvl < info.req_lvl) showToast('⭐ Requires Level ' + info.req_lvl + '!');
-                else if (state.currency < info.cost) showToast('💧 Need ' + info.cost.toLocaleString() + ' ' + currencyName + '!');
-                else {{ state.currency -= info.cost; state.unlocked.push(buyLabel); state.xp += 30; showToast('🛒 Bought ' + buyLabel + '! Now 🟢 Unlocked (+30 XP)'); saveState(); }}
+                else if (acct.currency < info.cost) showToast('💧 Need ' + info.cost.toLocaleString() + ' ' + currencyName + '!');
+                else {{ acct.currency -= info.cost; acct.unlocked.push(buyLabel); acct.xp += 30; showToast('🛒 Bought ' + buyLabel + '! Now 🟢 Unlocked (+30 XP)'); saveAll(); }}
             }}
             else if (incomingCmd.startsWith('sell|')) {{
                 const sellLabel = parts.at(1);
                 const info = catalog[sellLabel];
-                if (!state.unlocked.includes(sellLabel) || info.cost === 0) showToast('❌ No sellable blueprint for ' + sellLabel);
+                if (!acct.unlocked.includes(sellLabel) || info.cost === 0) showToast('❌ No sellable blueprint for ' + sellLabel);
                 else {{
                     const refund = Math.floor(info.cost * 0.85);
-                    state.unlocked = state.unlocked.filter(u => u !== sellLabel);
-                    state.items = state.items.filter(it => it.label !== sellLabel);
-                    state.currency += refund;
+                    acct.unlocked = acct.unlocked.filter(u => u !== sellLabel);
+                    plotItems = plotItems.filter(it => it.label !== sellLabel);
+                    acct.currency += refund;
                     showToast('💰 Sold ' + sellLabel + ' for +' + refund.toLocaleString() + ' ' + currencyName + '!');
-                    saveState();
+                    saveAll();
                 }}
             }}
             else if (incomingCmd.startsWith('craft|')) {{
                 const r = recipes.at(parseInt(parts.at(1)));
-                const have1 = state.bag[r.m1] || 0;
-                const have2 = state.bag[r.m2] || 0;
+                const have1 = acct.bag[r.m1] || 0;
+                const have2 = acct.bag[r.m2] || 0;
                 if (have1 < r.c1 || have2 < r.c2) showToast(`⚒️ Need ${{r.c1}}x ${{r.m1}} & ${{r.c2}}x ${{r.m2}}!`);
                 else {{
-                    state.bag[r.m1] -= r.c1; state.bag[r.m2] -= r.c2;
-                    if (!state.unlocked.includes(r.name)) state.unlocked.push(r.name);
-                    state.xp += 50;
-                    showToast(`🔨 Crafted ${{r.name}}! Now 🟢 Unlocked in Palette (+50 XP)`);
-                    saveState();
+                    acct.bag[r.m1] -= r.c1; acct.bag[r.m2] -= r.c2;
+                    if (r.type === "elixir") {{
+                        if (r.name.includes("XP")) {{ acct.xp += 150; showToast("⚗️ Drank Starlight Draught! +150 XP!"); }}
+                        else {{ acct.elixirUntil = Date.now() + 300000; showToast("🧪 Harmony Elixir Active! 2x Rate for 5 mins!"); }}
+                    }} else {{
+                        if (!acct.unlocked.includes(r.name)) acct.unlocked.push(r.name);
+                        acct.xp += 50;
+                        showToast(`🔨 Crafted ${{r.name}}! Now 🟢 Unlocked in Palette (+50 XP)`);
+                    }}
+                    saveAll();
                 }}
             }}
             else if (incomingCmd.startsWith('sellmat|')) {{
                 const m = parts.at(1);
-                if ((state.bag[m] || 0) < 1) showToast(`❌ No ${{m}} in your Harvest Bag!`);
+                if ((acct.bag[m] || 0) < 1) showToast(`❌ No ${{m}} in your Harvest Bag!`);
                 else {{
-                    state.bag[m] -= 1;
+                    acct.bag[m] -= 1;
                     const pay = (m === hotMat) ? 50 : 25;
-                    state.currency += pay;
+                    acct.currency += pay;
                     showToast(`⚖️ Sold 1x ${{m}} for +${{pay}} ${{currencyName}}${{m === hotMat ? ' (2x HOT DEMAND!)' : ''}}`);
-                    saveState();
+                    saveAll();
                 }}
             }}
             else if (incomingCmd.startsWith('npchelp|')) {{
                 const n = neighbors.find(x => x.id === parts.at(1));
-                const used = state.npcHelpsToday[n.id] || 0;
+                const used = acct.npcHelpsToday[n.id] || 0;
                 if (lvl < n.lvl) showToast(`🔒 Requires Level ${{n.lvl}} to visit ${{n.name}}!`);
                 else if (used >= 4) showToast(`⏳ Already helped ${{n.name}} 4/4 times today!`);
                 else {{
-                    state.npcHelpsToday[n.id] = used + 1;
-                    state.npcHearts[n.id] = (state.npcHearts[n.id] || 0) + 1;
-                    state.bag[n.gift] = (state.bag[n.gift] || 0) + 1;
-                    state.xp += 15; state.totalNpcHelps += 1;
-                    showToast(`🤝 Helped ${{n.name}} (${{used + 1}}/4)! +1 ❤️ (${{state.npcHearts[n.id]}}) & +1x ${{n.gift}}`);
-                    saveState();
+                    acct.npcHelpsToday[n.id] = used + 1;
+                    acct.npcHearts[n.id] = (acct.npcHearts[n.id] || 0) + 1;
+                    acct.bag[n.gift] = (acct.bag[n.gift] || 0) + 1;
+                    acct.xp += 15; acct.totalNpcHelps += 1;
+                    if (acct.npcHearts[n.id] >= 5 && !acct.unlocked.includes(n.unlock_reward)) {{
+                        acct.unlocked.push(n.unlock_reward);
+                        showToast(`💖 5 ❤️ with ${{n.name}}! Unlocked ${{n.unlock_reward}}!`);
+                    }} else {{
+                        showToast(`🤝 Helped ${{n.name}} (${{used + 1}}/4)! +1 ❤️ (${{acct.npcHearts[n.id]}}) & +1x ${{n.gift}}`);
+                    }}
+                    saveAll();
                 }}
             }}
             else if (incomingCmd.startsWith('npcreq|')) {{
                 const n = neighbors.find(x => x.id === parts.at(1));
                 if (lvl < n.lvl) showToast(`🔒 Requires Level ${{n.lvl}} for ${{n.name}}!`);
-                else if ((state.bag[n.req_mat] || 0) < n.req_qty) showToast(`❌ Need ${{n.req_qty}}x ${{n.req_mat}} for ${{n.name}}!`);
+                else if ((acct.bag[n.req_mat] || 0) < n.req_qty) showToast(`❌ Need ${{n.req_qty}}x ${{n.req_mat}} for ${{n.name}}!`);
                 else {{
-                    state.bag[n.req_mat] -= n.req_qty;
-                    state.npcHearts[n.id] = (state.npcHearts[n.id] || 0) + 2;
-                    state.xp += n.xp; state.currency += n.rew;
+                    acct.bag[n.req_mat] -= n.req_qty;
+                    acct.npcHearts[n.id] = (acct.npcHearts[n.id] || 0) + 2;
+                    acct.xp += n.xp; acct.currency += n.rew;
                     showToast(`🎁 Filled ${{n.name}}'s Request! +${{n.xp}} XP, +${{n.rew}} ${{currencyName}} & +2 ❤️!`);
-                    saveState();
+                    saveAll();
                 }}
             }}
         }}
         const orbLayer = document.getElementById('orb-layer');
+        const spawnInterval = (weatherCode === "rain") ? 3500 : 6000;
         setInterval(() => {{
             const r = getPassiveRate();
-            if (r > 0) {{ state.currency += r / 10; saveState(); }}
-            if (state.items.length > 0 && orbLayer.children.length < 4) {{
-                const pick = state.items[Math.floor(Math.random() * state.items.length)];
+            if (r > 0) {{ acct.currency += r / (weatherCode === "rain" ? 17 : 10); saveAll(); }}
+            if (plotItems.length > 0 && orbLayer.children.length < 5) {{
+                const pick = plotItems[Math.floor(Math.random() * plotItems.length)];
                 const cat = catalog[pick.label] ? catalog[pick.label].cat : "Flora";
                 const matDrop = getMatForItem(pick.label, cat);
                 const orb = document.createElement('div');
@@ -798,36 +756,59 @@ with right_col:
                 orb.addEventListener('pointerdown', (e) => {{
                     e.stopPropagation();
                     const bonus = Math.max(4, Math.round(4 * getHarmony()));
-                    state.xp += 8; state.currency += bonus; state.dailyHarvests += 1; state.totalHarvests += 1;
-                    state.bag[matDrop] = (state.bag[matDrop] || 0) + 1;
+                    acct.xp += 8; acct.currency += bonus; acct.dailyHarvests += 1; acct.totalHarvests += 1;
+                    acct.bag[matDrop] = (acct.bag[matDrop] || 0) + 1;
                     showToast(`✨ Harvested 1x ${{matDrop}} (+8 XP & +${{bonus}} ${{currencyName}})`);
-                    orb.remove(); saveState();
+                    orb.remove(); saveAll();
                 }});
                 orbLayer.appendChild(orb);
             }}
-        }}, 6000);
+        }}, spawnInterval);
 
         const garden = document.getElementById('garden');
         const layer = document.getElementById('sprite-layer');
         let draggingIdx = null;
+        let movedDuringDrag = false;
+
+        function spawnHeart(x, y) {{
+            const h = document.createElement('div');
+            h.className = 'float-heart'; h.innerText = '❤️';
+            h.style.left = x + '%'; h.style.top = Math.max(12, y - 8) + '%';
+            garden.appendChild(h);
+            setTimeout(() => h.remove(), 1100);
+        }}
 
         function render() {{
             layer.innerHTML = '';
-            state.items.forEach((it, idx) => {{
+            plotItems.forEach((it, idx) => {{
                 const el = document.createElement('div');
                 el.className = 'sprite' + (it.anim ? ' wildlife' : '');
                 el.innerText = it.emoji;
                 el.style.left = it.x + '%'; el.style.top = it.y + '%'; el.style.fontSize = it.size + 'px'; el.style.zIndex = Math.round(it.y * 10);
-                el.addEventListener('pointerdown', (e) => {{ e.stopPropagation(); draggingIdx = idx; el.setPointerCapture(e.pointerId); }});
+                el.addEventListener('pointerdown', (e) => {{
+                    e.stopPropagation(); draggingIdx = idx; movedDuringDrag = false; el.setPointerCapture(e.pointerId);
+                }});
                 el.addEventListener('pointermove', (e) => {{
                     if (draggingIdx !== idx) return;
+                    movedDuringDrag = true;
                     const rect = garden.getBoundingClientRect();
                     it.x = Math.max(3, Math.min(97, Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10));
                     it.y = Math.max(15, Math.min(96, Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10));
                     el.style.left = it.x + '%'; el.style.top = it.y + '%'; el.style.zIndex = Math.round(it.y * 10);
                 }});
-                el.addEventListener('pointerup', () => {{ if (draggingIdx === idx) {{ draggingIdx = null; saveState(); render(); }} }});
-                if (isDesignMode) {{ el.addEventListener('dblclick', (e) => {{ e.stopPropagation(); state.items.splice(idx, 1); saveState(); render(); }}); }}
+                el.addEventListener('pointerup', () => {{
+                    if (draggingIdx === idx) {{
+                        draggingIdx = null;
+                        if (!movedDuringDrag && !isDesignMode && it.anim) {{
+                            it.bond = Math.min(25, (it.bond || 0) + 1);
+                            acct.xp += 5; acct.currency += 3;
+                            spawnHeart(it.x, it.y);
+                            showToast(`🐾 Petted ${{it.label}}! Bond Lvl ${{it.bond}} (+5 XP & +${{it.bond}}/min rate)`);
+                        }}
+                        saveAll(); render();
+                    }}
+                }});
+                if (isDesignMode) {{ el.addEventListener('dblclick', (e) => {{ e.stopPropagation(); plotItems.splice(idx, 1); saveAll(); render(); }}); }}
                 layer.appendChild(el);
             }});
         }}
@@ -843,4 +824,4 @@ with right_col:
         updateHUD(); render();
     </script>
     '''
-    components.html(interactive_canvas, height=665)
+    components.html(interactive_canvas, height=670)
