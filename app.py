@@ -761,6 +761,53 @@ with right_col:
             {{ title: "Step 13/14 — Help a Neighboring Land", desc: "Open [🧑‍🌾 Neighbors] tab and click [🤝 Help Land] on Pip's land (+Fellowship XP & ❤️)!", xp: 95, rew: 80, check: (s, c) => s.totalNpcHelps >= 1 }},
             {{ title: "Step 14/14 — Claim Chapter I & Graduate!", desc: "Click [👆 Claim Chapter Reward!] (or open [📜 Quests]) to complete Chapter I & hide this guide!", xp: 150, rew: 120, check: (s, c) => s.storyIdx >= 1 }}
         ];
+
+        function getItemMasteryLevel(itemLabel) {{
+            const harvests = acct.mastery[itemLabel] || 0;
+            return Math.min(50, Math.floor(harvests / 3) + 1);
+        }}
+
+        function getHarvestOutputCount(itemLabel) {{
+            const gardLvl = getSkillLevel(acct.skills.gardening || 0);
+            const itemMast = getItemMasteryLevel(itemLabel);
+            return 1 + Math.floor(gardLvl / 10) + Math.floor(itemMast / 6);
+        }}
+
+        function getItemHarvestCooldownMs(itemLabel) {{
+            const info = catalog[itemLabel];
+            const reqLvl = info ? info.req_lvl : 1;
+            const gardLvl = getSkillLevel(acct.skills.gardening || 0);
+            let baseSec = 32;
+            let minSec = 20;
+            if (reqLvl >= 65) {{ baseSec = 16; minSec = 9; }}
+            else if (reqLvl >= 35 || (info && info.crafted)) {{ baseSec = 21; minSec = 12; }}
+            else if (reqLvl >= 12) {{ baseSec = 26; minSec = 16; }}
+
+            const gardReduction = Math.floor(gardLvl / 12);
+            const speedBonusMult = Math.max(0.25, 1.0 - (acct.speedUpgradeLvl * 0.08));
+            let finalSec = Math.max(minSec, Math.round((baseSec - gardReduction) * speedBonusMult));
+            if (weatherCode === "rain") finalSec = Math.max(7, Math.round(finalSec * 0.75));
+            return finalSec * 1000;
+        }}
+
+        let audioCtx = null;
+        function playChime(freq, duration) {{
+            try {{
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + duration);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }} catch (e) {{}}
+        }}
+
         function runTutorialSpotlights(c) {{
             const tendBtn = document.getElementById('tend-btn');
             const tendHand = document.getElementById('tend-hand');
