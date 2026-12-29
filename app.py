@@ -124,7 +124,13 @@ BACKDROP_SVGS = {
 
 THEMES = {
     "🌿 Enchanted Garden": {
+        "save_key": "mystic_rest_profile_garden",
         "currency": "Dewdrops 💧",
+        "starter_unlocked": ["🌻 Sunflower", "🌿 Lush Fern", "🧱 Brick Pile", "🦋 Monarch Butterfly"],
+        "starter_items": [
+            {"label": "🌻 Sunflower", "emoji": "🌻", "size": 44, "x": 28, "y": 62, "anim": False},
+            {"label": "🦋 Monarch Butterfly", "emoji": "🦋", "size": 26, "x": 58, "y": 38, "anim": True}
+        ],
         "backdrops": ["New England Autumn Woods", "Sunny Meadow", "Twilight Firefly Glade"],
         "items": {
             "Flora": {
@@ -150,7 +156,13 @@ THEMES = {
         }
     },
     "🏰 Medieval Courtyard": {
+        "save_key": "mystic_rest_profile_medieval",
         "currency": "Herbs 🌿",
+        "starter_unlocked": ["🌱 Herb Spiral", "🌾 Moonlit Wheat", "🛢️ Oak Barrel", "🦔 Hedgehog"],
+        "starter_items": [
+            {"label": "🌱 Herb Spiral", "emoji": "🌱", "size": 42, "x": 32, "y": 64, "anim": False},
+            {"label": "🦔 Hedgehog", "emoji": "🦔", "size": 24, "x": 62, "y": 72, "anim": True}
+        ],
         "backdrops": ["Castle Stone Cloister", "Misty Apothecary Clearing", "Moonlit Ruins"],
         "items": {
             "Flora": {
@@ -176,14 +188,15 @@ THEMES = {
         }
     }
 }
-top_l, top_r = st.columns([2, 1])
+top_l, top_r = st.columns([1.8, 1.2])
 with top_l:
     st.title("🌿 Mystic Rest")
 with top_r:
-    active_theme_name = st.radio("World Theme", list(THEMES.keys()), horizontal=True)
+    active_theme_name = st.radio("Active World Profile (Separate Saves)", list(THEMES.keys()), horizontal=True)
 
 theme = THEMES[active_theme_name]
 currency_label = theme["currency"]
+save_key = theme["save_key"]
 
 catalog_flat = {}
 for cat_name, cat_items in theme["items"].items():
@@ -197,7 +210,7 @@ for cat_name, cat_items in theme["items"].items():
 left_col, right_col = st.columns([1.15, 2.35])
 
 with left_col:
-    tab_build, tab_shop = st.tabs(["🎨 Sanctuary Palette", "🏪 Sanctuary Shop"])
+    tab_build, tab_shop, tab_guide = st.tabs(["🎨 Palette", "🏪 Shop", "📜 Guide"])
 
     with tab_build:
         backdrop_name = st.selectbox("Scenic Backdrop", theme["backdrops"])
@@ -220,24 +233,36 @@ with left_col:
         b3, b4 = st.columns(2)
         if b3.button("↩️ Undo Last", use_container_width=True):
             st.session_state.action_cmd = f"undo_{time.time()}"
-        if b4.button("🧹 Clear All", use_container_width=True):
+        if b4.button("🧹 Clear World", use_container_width=True):
             st.session_state.action_cmd = f"clear_{time.time()}"
 
     with tab_shop:
-        st.caption(f"Level up by placing & tending items, then unlock rare pieces with **{currency_label}**!")
+        st.caption(f"Unlock rare items for **{active_theme_name}** using **{currency_label}**!")
         for cat_name, cat_items in theme["items"].items():
             st.markdown(f"**{cat_name}**")
             for item_label, stats in cat_items.items():
                 req_lvl, cost, rate = stats[1], stats[2], stats[3]
                 if cost == 0:
-                    st.write(f"✅ {item_label} — *Starter Item* (+{rate}/min)")
+                    st.write(f"✅ {item_label} — *Starter* (+{rate}/min)")
                 else:
-                    if st.button(f"🔓 Unlock {item_label} (Lvl {req_lvl} • {cost} {currency_label} • +{rate}/min)", key=f"buy_{item_label}", use_container_width=True):
+                    if st.button(f"🔓 {item_label} (Lvl {req_lvl} • {cost} {currency_label} • +{rate}/min)", key=f"buy_{save_key}_{item_label}", use_container_width=True):
                         st.session_state.action_cmd = f"buy|{item_label}|{time.time()}"
+
+    with tab_guide:
+        st.markdown(f"""
+        **How {active_theme_name} Works:**
+        1. **Click the ground** (or **Drop Center**) to place starter items (+10 XP & +2 {currency_label}).
+        2. **Click ✨ Tend** anytime to nurture your sanctuary (+15 XP & bonus {currency_label}).
+        3. **Every placed item** generates passive {currency_label} every minute while you relax.
+        4. **Open the 🏪 Shop tab** once you hit Level 2+ to permanently unlock rarer flora, props, and wildlife!
+        5. **Separate Worlds:** Your **Enchanted Garden** and **Medieval Courtyard** save their own independent Levels, XP, and Currency.
+        """)
 with right_col:
     bg_svg = BACKDROP_SVGS[backdrop_name]
     cmd = st.session_state.action_cmd
     catalog_json = json.dumps(catalog_flat)
+    starter_unlocked_json = json.dumps(theme["starter_unlocked"])
+    starter_items_json = json.dumps(theme["starter_items"])
 
     interactive_canvas = f'''
     <style>
@@ -248,7 +273,8 @@ with right_col:
         .sprite {{ position: absolute; transform: translate(-50%, -85%); cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0px 6px 4px rgba(0,0,0,0.4)); }}
         .sprite:active {{ cursor: grabbing; }}
         .wildlife {{ animation: flutter 2.8s ease-in-out infinite; }}
-        .hud-bar {{ display: flex; justify-content: space-between; align-items: center; background: #1e272e; color: white; padding: 10px 16px; border-radius: 12px; font-family: sans-serif; font-size: 14px; margin-bottom: 10px; }}
+        .hud-bar {{ display: flex; justify-content: space-between; align-items: center; background: #1e272e; color: white; padding: 10px 16px; border-radius: 12px 12px 0 0; font-family: sans-serif; font-size: 14px; }}
+        .goal-bar {{ background: #2f3640; color: #f5f6fa; padding: 7px 16px; border-radius: 0 0 12px 12px; font-family: sans-serif; font-size: 13px; margin-bottom: 10px; border-top: 1px solid #353b48; }}
         .xp-pill {{ background: #2ecc71; color: #1e272e; font-weight: bold; padding: 3px 10px; border-radius: 12px; }}
         .cur-pill {{ background: #3498db; color: white; font-weight: bold; padding: 3px 10px; border-radius: 12px; }}
         .toast {{ position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #f1c40f; padding: 8px 18px; border-radius: 20px; font-family: sans-serif; font-size: 13px; font-weight: bold; z-index: 9999; pointer-events: none; transition: opacity 0.4s; opacity: 0; }}
@@ -256,10 +282,11 @@ with right_col:
 
     <div class="hud-bar">
         <div><span class="xp-pill" id="lvl-display">Level 1</span> <span id="xp-display" style="margin-left:8px;color:#d2dae2;">0 / 100 XP</span></div>
-        <div><span class="cur-pill" id="cur-display">60 {currency_label}</span> <span id="rate-display" style="margin-left:8px;font-size:12px;color:#808e9b;">(+0/min)</span></div>
+        <div><span class="cur-pill" id="cur-display">50 {currency_label}</span> <span id="rate-display" style="margin-left:8px;font-size:12px;color:#808e9b;">(+0/min)</span></div>
     </div>
+    <div class="goal-bar" id="goal-display">🧭 <b>Next Goal:</b> Loading sanctuary milestones...</div>
 
-    <div id="garden" style="position:relative;width:100%;height:460px;border-radius:16px;border:3px solid #2f3640;overflow:hidden;cursor:crosshair;">
+    <div id="garden" style="position:relative;width:100%;height:450px;border-radius:16px;border:3px solid #2f3640;overflow:hidden;cursor:crosshair;">
         {bg_svg}
         <div style="position:absolute;top:12px;left:16px;z-index:9999;background:rgba(0,0,0,0.55);color:white;padding:6px 14px;border-radius:20px;font-family:sans-serif;font-size:13px;pointer-events:none;">
             {active_theme_name} • <b>{backdrop_name}</b> • Active: <b>{selected_item}</b>
@@ -269,8 +296,8 @@ with right_col:
     </div>
 
     <script>
-        const SAVE_KEY = 'mystic_rest_save_v2';
-        const CMD_KEY = 'mystic_rest_cmd_v2';
+        const SAVE_KEY = '{save_key}';
+        const CMD_KEY = '{save_key}_last_cmd';
         const catalog = {catalog_json};
         const activeLabel = "{selected_item}";
         const activeSize = {active_size};
@@ -278,9 +305,10 @@ with right_col:
         const incomingCmd = "{cmd}";
 
         const defaultState = {{
-            xp: 0, currency: 60,
-            unlocked: ["🌻 Sunflower", "🌿 Lush Fern", "🧱 Brick Pile", "🦋 Monarch Butterfly", "🌱 Herb Spiral", "🌾 Moonlit Wheat", "🛢️ Oak Barrel", "🦔 Hedgehog"],
-            items: [{{ label: "🌻 Sunflower", emoji: "🌻", size: 44, x: 25, y: 62, anim: false }}, {{ label: "🦋 Monarch Butterfly", emoji: "🦋", size: 26, x: 58, y: 38, anim: true }}]
+            xp: 0,
+            currency: 50,
+            unlocked: {starter_unlocked_json},
+            items: {starter_items_json}
         }};
 
         let raw = localStorage.getItem(SAVE_KEY);
@@ -289,19 +317,34 @@ with right_col:
         function getLevel(xp) {{ return Math.floor(xp / 100) + 1; }}
         function getPassiveRate() {{ return state.items.reduce((acc, it) => acc + (catalog[it.label] ? catalog[it.label].rate : 2), 0); }}
         function showToast(msg) {{ const t = document.getElementById('toast'); t.innerText = msg; t.style.opacity = '1'; setTimeout(() => {{ t.style.opacity = '0'; }}, 2600); }}
+
+        function getNextGoal(lvl) {{
+            if (state.items.length < 5) return "Click anywhere on the ground to place " + (5 - state.items.length) + " more starter items (+10 XP each)!";
+            if (lvl === 1) return "Keep placing or click ✨ Tend Sanctuary to reach Level 2 (100 XP) and unlock Tier 2 Shop items!";
+            const nextLocked = Object.entries(catalog).find(([lbl, info]) => !state.unlocked.includes(lbl) && info.req_lvl <= lvl);
+            if (nextLocked) {{
+                const [lbl, info] = nextLocked;
+                if (state.currency >= info.cost) return "Open the 🏪 Shop tab and unlock " + lbl + " (" + info.cost + " " + currencyName + ")!";
+                return "Gather " + Math.ceil(info.cost - state.currency) + " more " + currencyName + " to unlock " + lbl + " in the Shop!";
+            }}
+            if (lvl < 5) return "Reach Level " + (lvl + 1) + " (" + (lvl * 100) + " XP) to unlock the next tier of rare sanctuary pieces!";
+            return "All tiers unlocked! Design your dream sanctuary and collect rare wildlife.";
+        }}
+
         function updateHUD() {{
             const lvl = getLevel(state.xp);
             document.getElementById('lvl-display').innerText = 'Level ' + lvl;
             document.getElementById('xp-display').innerText = state.xp + ' / ' + (lvl * 100) + ' XP';
             document.getElementById('cur-display').innerText = Math.floor(state.currency) + ' ' + currencyName;
             document.getElementById('rate-display').innerText = '(+' + getPassiveRate() + '/min)';
+            document.getElementById('goal-display').innerHTML = '🧭 <b>Next Goal:</b> ' + getNextGoal(lvl);
         }}
         function saveState() {{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); updateHUD(); }}
 
         function tryPlaceItem(x, y) {{
             const info = catalog[activeLabel];
             if (!state.unlocked.includes(activeLabel)) {{
-                showToast('🔒 Locked! Unlock ' + activeLabel + ' in Shop (Requires Lvl ' + info.req_lvl + ')');
+                showToast('🔒 Locked! Unlock ' + activeLabel + ' in 🏪 Shop (Requires Lvl ' + info.req_lvl + ')');
                 return;
             }}
             state.items.push({{ label: activeLabel, emoji: info.emoji, size: activeSize, x: x, y: y, anim: info.anim }});
@@ -364,4 +407,4 @@ with right_col:
         updateHUD(); render();
     </script>
     '''
-    components.html(interactive_canvas, height=535)
+    components.html(interactive_canvas, height=555)
