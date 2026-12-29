@@ -418,7 +418,7 @@ if design_mode:
                         st.session_state.action_cmd = f"npchelp|{n['id']}|{time.time()}"
                     if b_req.button(f"🎁 Fill Request ({n['req_qty']}x)", key=f"npcreq_{save_key}_{n['id']}", use_container_width=True):
                         st.session_state.action_cmd = f"npcreq|{n['id']}|{time.time()}"
-                with tab_quests:
+        with tab_quests:
             st.markdown("### 📜 Quests, Requests & Rewards Hub")
             q_sub = st.radio("Quest Log View", ["🎁 Claim All Ready", "📖 Story", "📅 Daily", "🗓️ Weekly", "🌙 Monthly"], horizontal=True)
 
