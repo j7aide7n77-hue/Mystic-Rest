@@ -667,7 +667,10 @@ with right_col:
                 }}
             }} catch (e) {{}}
         }}
-        const XP_TABLE = [];
+
+        const XP_TABLE = new Array(2);
+        XP_TABLE[0] = 0;
+        XP_TABLE[1] = 0;
         (function buildXpTable() {{
             let pts = 0;
             for (let lvl = 1; lvl <= 100; lvl++) {{
@@ -700,6 +703,7 @@ with right_col:
                 showToast(`🎉 LEVEL UP! ${{skillKey.toUpperCase()}} reached Level ${{newLvl}}!`);
             }}
         }}
+
         const defaultAcct = {{
             xp: 0, currency: 65, elixirUntil: 0,
             skills: {{ gardening: 0, construction: 0, trading: 0, bonding: 0, fellowship: 0 }},
@@ -711,7 +715,7 @@ with right_col:
             bag: {{ "🌻 Sunlit Pollen": 1, "🧱 Carved Stone": 1, "🌱 Sage Leaf": 1 }},
             npcHearts: {{}}, npcHelpsToday: {{}},
             dailyDate: todayStr, dailyTends: 0, dailyHarvests: 0, dailyPlaced: 0,
-            dailyClaimed: [], weeklyClaimed: [], monthlyClaimed: [],
+            dailyClaimed: new Array(), weeklyClaimed: new Array(), monthlyClaimed: new Array(),
             unlocked: {starter_unlocked_json}
         }};
         let rawAcct = localStorage.getItem(ACCOUNT_KEY);
@@ -723,18 +727,19 @@ with right_col:
         if (!acct.bag) acct.bag = {{}};
         if (!acct.npcHearts) acct.npcHearts = {{}};
         if (!acct.npcHelpsToday) acct.npcHelpsToday = {{}};
-        if (!acct.weeklyClaimed) acct.weeklyClaimed = [];
-        if (!acct.monthlyClaimed) acct.monthlyClaimed = [];
+        if (!acct.weeklyClaimed) acct.weeklyClaimed = new Array();
+        if (!acct.monthlyClaimed) acct.monthlyClaimed = new Array();
         if (acct.totalCrafted === undefined) acct.totalCrafted = 0;
         if (acct.elixirUntil === undefined) acct.elixirUntil = 0;
         if (acct.totalNpcHelps === undefined) acct.totalNpcHelps = 0;
         if (acct.dailyDate !== todayStr) {{
             acct.dailyDate = todayStr; acct.dailyTends = 0; acct.dailyHarvests = 0; acct.dailyPlaced = 0;
-            acct.dailyClaimed = []; acct.npcHelpsToday = {{}};
+            acct.dailyClaimed = new Array(); acct.npcHelpsToday = {{}};
         }}
 
         let rawPlot = localStorage.getItem(PLOT_KEY);
-        let plotItems = rawPlot ? JSON.parse(rawPlot) : (PLOT_KEY.includes("Plot_1") ? {starter_items_json} : []);
+        let plotItems = rawPlot ? JSON.parse(rawPlot) : (PLOT_KEY.includes("Plot_1") ? {starter_items_json} : new Array());
+
         const TUTORIAL_STEPS = [
             {{ title: "Step 1/14 — Tend Your Sanctuary", desc: "Follow the 👉 finger and click the glowing [✨ Tend] button on the HUD bar!", xp: 35, rew: 25, check: (s, c) => s.totalTends >= 1 }},
             {{ title: "Step 2/14 — Open Design Mode", desc: "Follow the gold spotlight above and toggle [🛠️ Design Mode] ON to open your tools!", xp: 35, rew: 25, check: (s, c) => isDesignMode }},
