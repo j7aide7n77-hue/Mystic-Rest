@@ -831,26 +831,22 @@ with right_col:
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Palette', '👉 TAB');
-                    if (activeCat !== 'Decor') {{
-                        addParentSpotlight('Decor', '👉 2. CLICK DECOR');
-                        setTimeout(() => addParentSpotlight(starterDecorName, '👉 3. CLICK THIS'), 120);
-                    }} else if (!acct.unlocked.includes(activeLabel)) {{
-                        addParentSpotlight(starterDecorName, '👉 3. CLICK THIS');
-                    }} else {{
-                        groundGuide.style.display = 'flex';
-                    }}
+                    addParentSpotlight('Decor', '👉 2. CLICK DECOR');
                 }}
             }} else if (acct.tutStep === 3) {{
+                if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
+                else if (activeCat !== 'Decor') addParentSpotlight('Decor', '👉 1. CLICK DECOR');
+                else if (!acct.unlocked.includes(activeLabel)) addParentSpotlight(starterDecorName, '👉 2. PICK ITEM');
+                else groundGuide.style.display = 'flex';
+            }} else if (acct.tutStep === 4 || acct.tutStep === 5) {{
                 if (isDesignMode) addParentSpotlight('Design Mode', '👉 TOGGLE OFF');
-            }} else if (acct.tutStep === 4) {{
-                if (isDesignMode) addParentSpotlight('Design Mode', '👉 TOGGLE OFF');
-            }} else if (acct.tutStep === 6) {{
+            }} else if (acct.tutStep === 7) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Shop', '👉 2. CLICK SHOP');
                     setTimeout(() => addParentSpotlight('Lvl 2 •', '👉 3. BUY LVL 2'), 120);
                 }}
-            }} else if (acct.tutStep === 7) {{
+            }} else if (acct.tutStep === 8) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Palette', '👉 2. CLICK PALETTE');
@@ -860,38 +856,41 @@ with right_col:
                         setTimeout(() => addParentSpotlight('(Lvl 2)', '👉 3. PICK LVL 2'), 120);
                     }}
                 }}
-            }} else if (acct.tutStep === 8) {{
+            }} else if (acct.tutStep === 9) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Craft', '👉 2. CLICK CRAFT');
                     setTimeout(() => addParentSpotlight('Sell 1x', '👉 3. SELL 1 GOOD'), 120);
                 }}
-            }} else if (acct.tutStep === 9) {{
+            }} else if (acct.tutStep === 10) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Craft', '👉 2. CLICK CRAFT');
-                    setTimeout(() => addParentSpotlight(firstCraftName, '👉 3. CRAFT THIS'), 120);
+                    setTimeout(() => addParentSpotlight(firstCraftName, '👉 3. FORGE THIS'), 120);
                 }}
-            }} else if (acct.tutStep === 10) {{
+            }} else if (acct.tutStep === 11) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Palette', '👉 2. CLICK PALETTE');
                     if (catalog[activeLabel] && catalog[activeLabel].crafted) {{
                         groundGuide.style.display = 'flex';
                     }} else {{
-                        setTimeout(() => addParentSpotlight('(Crafted)', '👉 3. PICK CRAFTED'), 120);
+                        setTimeout(() => addParentSpotlight('(Crafted)', '👉 3. PICK RELIC'), 120);
                     }}
                 }}
-            }} else if (acct.tutStep === 11) {{
+            }} else if (acct.tutStep === 12) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Skills & Pets', '👉 2. CLICK SKILLS');
-                    setTimeout(() => {{
-                        if (acct.speedUpgradeLvl < 1) addParentSpotlight('Upgrade Harvest Speed', '👉 3A. UPGRADE SPEED');
-                        if (!acct.activeRoles.collector) addParentSpotlight('Sparkle Gatherer', '👉 3B. ENABLE PET');
-                    }}, 120);
+                    setTimeout(() => addParentSpotlight('Upgrade Harvest Speed', '👉 3. UPGRADE SPEED'), 120);
                 }}
-            }} else if (acct.tutStep === 12) {{
+            }} else if (acct.tutStep === 13) {{
+                if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
+                else {{
+                    addParentSpotlight('Skills & Pets', '👉 2. CLICK SKILLS');
+                    setTimeout(() => addParentSpotlight('Sparkle Gatherer', '👉 3. ENABLE PET'), 120);
+                }}
+            }} else if (acct.tutStep === 14) {{
                 if (!isDesignMode) addParentSpotlight('Design Mode', '👉 1. OPEN DESIGN');
                 else {{
                     addParentSpotlight('Neighbors', '👉 2. CLICK TAB');
@@ -899,6 +898,9 @@ with right_col:
                 }}
             }}
         }}
+
+
+
         function getCounts() {{
             let c = {{ Flora: 0, Decor: 0, Wildlife: 0 }};
             plotItems.forEach(it => {{ if (catalog[it.label]) c[catalog[it.label].cat]++; }});
@@ -932,6 +934,41 @@ with right_col:
             t.style.opacity = '1';
             setTimeout(() => {{ t.style.opacity = '0'; }}, 3100);
         }}
+
+        function getCounts() {{
+            let c = {{ Flora: 0, Decor: 0, Wildlife: 0 }};
+            plotItems.forEach(it => {{ if (catalog[it.label]) c[catalog[it.label].cat]++; }});
+            return c;
+        }}
+
+        function getHarmony() {{
+            const c = getCounts();
+            return (c.Flora > 0 && c.Decor > 0 && c.Wildlife > 0) ? 1.5 : 1.0;
+        }}
+
+        function getPassiveRate() {{
+            let base = 0;
+            plotItems.forEach(it => {{
+                const info = catalog[it.label];
+                if (!info) return;
+                const itemMast = getItemMasteryLevel(it.label);
+                let itemRate = info.rate + (it.bond || 0) + Math.floor((itemMast - 1) * 1.5);
+                if (weatherCode === "star" && info.cat === "Wildlife") itemRate *= 2;
+                base += itemRate;
+            }});
+            let mult = getHarmony();
+            if (weatherCode === "sun") mult *= 1.2;
+            if (Date.now() < acct.elixirUntil) mult *= 2.0;
+            return Math.round(base * mult);
+        }}
+
+        function showToast(msg) {{
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.opacity = '1';
+            setTimeout(() => {{ t.style.opacity = '0'; }}, 3100);
+        }}
+
         window.claimTutorial = function() {{
             if (acct.tutStep >= TUTORIAL_STEPS.length) return;
             const step = TUTORIAL_STEPS.at(acct.tutStep);
@@ -941,9 +978,9 @@ with right_col:
             playChime(523.25, 0.35);
             if (acct.tutStep >= TUTORIAL_STEPS.length) {{
                 clearParentSpotlights();
-                showToast("🎓 Master Caretaker Graduated! Tutorial hidden—enjoy Mystic Rest!");
+                showToast(step.storyEvent + " (Tutorial Complete!)");
             }} else {{
-                showToast("🎓 Step Complete! +" + step.xp + " XP & +" + step.rew + " " + currencyName);
+                showToast(step.storyEvent + " (+" + step.xp + " XP & +" + step.rew + ")");
             }}
             saveAll();
         }};
@@ -1273,7 +1310,7 @@ with right_col:
                     const orb = document.createElement('div');
                     orb.id = 'orb-item-' + idx;
                     orb.className = 'harvest-orb';
-                    const showHand = (acct.tutStep === 5 && acct.totalHarvests === 0);
+                    const showHand = (acct.tutStep === 6 && acct.totalHarvests === 0);
                     orb.innerHTML = showHand ? '✨<span class="tut-pointer" style="position:absolute;top:-26px;">👇</span>' : '✨';
                     orb.style.left = it.x + '%';
                     orb.style.top = Math.max(15, it.y - 6) + '%';
